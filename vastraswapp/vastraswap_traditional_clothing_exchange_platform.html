@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VastraSwap — Sustainable Traditional Clothing Exchange</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#6B1D2F',
+              dark: '#4F1321',
+              light: '#8E2940',
+              tint: '#F9EFF1'
+            },
+            gold: {
+              DEFAULT: '#C59B27',
+              dark: '#A37E1B',
+              light: '#DFC068',
+              tint: '#FBF6E8'
+            },
+            ivory: '#FAF6F0',
+            charcoal: '#1F1A1D',
+            warmborder: '#E8DEC8'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #1F1A1D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Custom subtle mandala / heritage border pattern */
+    .heritage-gradient {
+      background: linear-gradient(135deg, #6B1D2F 0%, #4F1321 60%, #3A0D18 100%);
+    }
+    .gold-shimmer {
+      background: linear-gradient(135deg, #C59B27 0%, #DFC068 50%, #B38A1E 100%);
+    }
+    /* Hide scrollbars cleanly where needed */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-burgundy selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header id="navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-warmborder shadow-sm">
+    <!-- Rendered dynamically by JS -->
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="flex-1 w-full">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-stone-300 border-t border-gold/30 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-lg heritage-gradient flex items-center justify-center border border-gold text-gold font-display font-bold text-xl">V</div>
+            <span class="font-display text-2xl font-bold text-white tracking-wide">Vastra<span class="text-gold">Swap</span></span>
+          </div>
+          <p class="text-sm text-stone-400 max-w-md leading-relaxed">
+            India’s curated peer-to-peer traditional clothing exchange platform. Give your cherished wedding and festive wear a second celebration while promoting circular, sustainable fashion.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <button onclick="app.resetDemoData()" class="text-xs px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-gold border border-gold/40 transition flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Demo Database
+            </button>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Platform</h4>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li><button onclick="app.navigate('home')" class="hover:text-gold transition">Home & Mission</button></li>
+            <li><button onclick="app.navigate('browse')" class="hover:text-gold transition">Browse Wardrobe</button></li>
+            <li><button onclick="app.navigate('about')" class="hover:text-gold transition">How VastraSwap Works</button></li>
+            <li><button onclick="app.navigate('contact')" class="hover:text-gold transition">Contact & Support</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Quick Role Switcher</h4>
+          <p class="text-xs text-stone-400 mb-3">Test all 3 project roles instantaneously:</p>
+          <div class="space-y-2">
+            <button onclick="app.quickLogin('guest')" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-between">
+              <span>Explore as Guest</span><span class="text-stone-400">Public</span>
+            </button>
+            <button onclick="app.quickLogin('user_1')" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-burgundy/40 hover:bg-burgundy/60 border border-burgundy-light text-white flex items-center justify-between">
+              <span>Ananya Sharma</span><span class="text-gold font-medium">Customer</span>
+            </button>
+            <button onclick="app.quickLogin('admin_1')" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/50 text-gold-light flex items-center justify-between">
+              <span>Admin Portal</span><span class="font-semibold">Admin</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-stone-800 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500">
+        <p>© 2026 VastraSwap — Major Project Prototype (Sustainable Traditional Clothing Exchange).</p>
+        <p class="mt-2 sm:mt-0">Architecture: Relational Schema • Role-Based Access • Peer-to-Peer Swap</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dynamic Modal Container -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <!-- Modal content injected here -->
+  </div>
+
+  <!-- Slide-over Chat Drawer for Accepted Exchanges -->
+  <div id="chat-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl border-l border-warmborder transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Chat drawer injected here -->
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * VASTRASWAP — FULL RELATIONAL PROTOTYPE ENGINE (LocalStorage Backed)
+     * Mirrors Database Tables: USERS, CATEGORIES, OUTFITS, EXCHANGE_REQUESTS,
+     * WISHLIST, REVIEWS, REPORTS + EXCHANGE_MESSAGES
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'vastraswap_db_v1';
+
+    // Authentic curated SVG / Unsplash-with-fallback art presets for traditional Indian attire
+    const OUTFIT_ART_PRESETS = [
+      {
+        label: 'Crimson Bridal Lehenga',
+        url: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
+        fallbackBg: '#6B1D2F',
+        fallbackText: 'Crimson Zardozi Bridal Lehenga'
+      },
+      {
+        label: 'Royal Gold Sherwani',
+        url: 'https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80',
+        fallbackBg: '#3D2B1F',
+        fallbackText: 'Royal Silk Embroidered Sherwani'
+      },
+      {
+        label: 'Banarasi Silk Saree',
+        url: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+        fallbackBg: '#8E2940',
+        fallbackText: 'Handloom Banarasi Silk Saree'
+      },
+      {
+        label: 'Pastel Chikankari Anarkali',
+        url: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80',
+        fallbackBg: '#4A5D4E',
+        fallbackText: 'Lucknowi Chikankari Anarkali'
+      },
+      {
+        label: 'Emerald Festive Kurta Set',
+        url: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80',
+        fallbackBg: '#1E4D3B',
+        fallbackText: 'Emerald Jacquard Kurta Set'
+      },
+      {
+        label: 'Maroon Velvet Reception Lehenga',
+        url: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=800&q=80',
+        fallbackBg: '#5C1628',
+        fallbackText: 'Maroon Velvet Reception Lehenga'
+      }
+    ];
+
+    // Seed Data matching the PPT Proposal Schema
+    const SEED_DATA = {
+      currentUserId: null, // null = Guest User
+      users: [
+        {
+          user_id: 'admin_1',
+          name: 'Rajeshwari Devi (Admin)',
+          email: 'admin@vastraswap.in',
+          phone: '+91 98110 00001',
+          password: 'admin123',
+          city: 'Delhi',
+          role: 'admin',
+          status: 'active',
+          preferences: 'Platform Moderation & Quality Assurance',
+          joined: '2025-11-10'
+        },
+        {
+          user_id: 'user_1',
+          name: 'Ananya Sharma',
+          email: 'ananya@example.com',
+          phone: '+91 98765 43210',
+          password: 'user123',
+          city: 'Delhi',
+          role: 'customer',
+          status: 'active',
+          preferences: 'Looking for Silk Sarees & Pastel Anarkalis (Size M) for upcoming family wedding',
+          joined: '2026-01-12'
+        },
+        {
+          user_id: 'user_2',
+          name: 'Vikramaditya Rathore',
+          email: 'vikram@example.com',
+          phone: '+91 98290 11223',
+          password: 'user123',
+          city: 'Jaipur',
+          role: 'customer',
+          status: 'active',
+          preferences: 'Open to exchanging Sherwanis & Bandhgala Kurta Sets (Size L)',
+          joined: '2026-01-18'
+        },
+        {
+          user_id: 'user_3',
+          name: 'Meera Nair',
+          email: 'meera@example.com',
+          phone: '+91 99201 55667',
+          password: 'user123',
+          city: 'Mumbai',
+          role: 'customer',
+          status: 'active',
+          preferences: 'Interested in Bridal Lehengas or Kanjeevaram Sarees (Size S/M)',
+          joined: '2026-02-02'
+        },
+        {
+          user_id: 'user_4',
+          name: 'Karthik Subramanian',
+          email: 'karthik@example.com',
+          phone: '+91 98450 88990',
+          password: 'user123',
+          city: 'Bangalore',
+          role: 'customer',
+          status: 'active',
+          preferences: 'Festive Silk Kurtas and Nehru Jacket Sets (Size XL)',
+          joined: '2026-02-14'
+        }
+      ],
+      categories: [
+        { category_id: 'cat_1', category_name: 'Bridal Lehenga', description: 'Heavy embroidered bridal and reception lehengas with dupatta', status: 'active' },
+        { category_id: 'cat_2', category_name: 'Sherwani', description: 'Royal wedding sherwanis, achkans, and groom ensembles', status: 'active' },
+        { category_id: 'cat_3', category_name: 'Silk Saree', description: 'Authentic Banarasi, Kanjeevaram, Paithani & handloom silk sarees', status: 'active' },
+        { category_id: 'cat_4', category_name: 'Anarkali', description: 'Floor-length festive Anarkali suits and Chikankari ensembles', status: 'active' },
+        { category_id: 'cat_5', category_name: 'Kurta Set', description: 'Designer ethnic kurta pajama and jacket sets for men & women', status: 'active' }
+      ],
+      outfits: [
+        {
+          outfit_id: 'out_1',
+          user_id: 'user_1',
+          category_id: 'cat_1',
+          title: 'Crimson Zardozi Bridal Lehenga',
+          size: 'M',
+          condition: 'Worn Once (Dry Cleaned)',
+          occasion: 'Wedding',
+          city: 'Delhi',
+          expected_exchange: 'Banarasi Silk Saree or Heavy Anarkali (Size M)',
+          description: 'Hand-embroidered crimson raw silk lehenga with intricate gold zardozi & dabka border, double dupatta (net + velvet), and unstitched/adjustable blouse margin.',
+          image: OUTFIT_ART_PRESETS[0].url,
+          fallbackBg: OUTFIT_ART_PRESETS[0].fallbackBg,
+          status: 'approved',
+          created_at: '2026-02-10'
+        },
+        {
+          outfit_id: 'out_2',
+          user_id: 'user_2',
+          category_id: 'cat_2',
+          title: 'Royal Ivory & Gold Silk Sherwani',
+          size: 'L',
+          condition: 'Like New (9.5/10)',
+          occasion: 'Wedding',
+          city: 'Jaipur',
+          expected_exchange: 'Velvet Bandhgala or Embroidered Kurta Set (Size L)',
+          description: 'Jaipuri raw silk sherwani in warm ivory with antique gold resham embroidery, paired with churidar and maroon tissue safa/stole.',
+          image: OUTFIT_ART_PRESETS[1].url,
+          fallbackBg: OUTFIT_ART_PRESETS[1].fallbackBg,
+          status: 'approved',
+          created_at: '2026-02-12'
+        },
+        {
+          outfit_id: 'out_3',
+          user_id: 'user_3',
+          category_id: 'cat_3',
+          title: 'Pure Katan Banarasi Silk Saree',
+          size: 'Free Size',
+          condition: 'Excellent (Worn Twice)',
+          occasion: 'Festive',
+          city: 'Mumbai',
+          expected_exchange: 'Designer Lehenga or Chikankari Anarkali (Size S/M)',
+          description: 'Authentic handwoven deep magenta & gold zari Katan Banarasi saree with rich pallu and brocade blouse piece. Zero snags or stains.',
+          image: OUTFIT_ART_PRESETS[2].url,
+          fallbackBg: OUTFIT_ART_PRESETS[2].fallbackBg,
+          status: 'approved',
+          created_at: '2026-02-15'
+        },
+        {
+          outfit_id: 'out_4',
+          user_id: 'user_3',
+          category_id: 'cat_4',
+          title: 'Lucknowi Chikankari Georgette Anarkali',
+          size: 'S',
+          condition: 'Mint Condition',
+          occasion: 'Sangeet',
+          city: 'Mumbai',
+          expected_exchange: 'Silk Saree or Festive Sharara Set (Size S)',
+          description: 'Pastel sage-ivory pure georgette Anarkali featuring 32 kalis of authentic hand-done Chikankari and subtle mukaish work.',
+          image: OUTFIT_ART_PRESETS[3].url,
+          fallbackBg: OUTFIT_ART_PRESETS[3].fallbackBg,
+          status: 'approved',
+          created_at: '2026-02-18'
+        },
+        {
+          outfit_id: 'out_5',
+          user_id: 'user_4',
+          category_id: 'cat_5',
+          title: 'Emerald Jacquard Kurta & Bundi Set',
+          size: 'XL',
+          condition: 'Worn Once',
+          occasion: 'Sangeet',
+          city: 'Bangalore',
+          expected_exchange: 'Silk Kurta Set or Pastel Sherwani (Size XL)',
+          description: 'Rich emerald green silk-blend kurta with woven gold floral Nehru jacket and tailored trousers. Ideal for sangeet or Diwali.',
+          image: OUTFIT_ART_PRESETS[4].url,
+          fallbackBg: OUTFIT_ART_PRESETS[4].fallbackBg,
+          status: 'approved',
+          created_at: '2026-02-20'
+        },
+        {
+          outfit_id: 'out_6',
+          user_id: 'user_1',
+          category_id: 'cat_4',
+          title: 'Rosewood Mirror-Work Sangeet Anarkali',
+          size: 'M',
+          condition: 'Like New',
+          occasion: 'Sangeet',
+          city: 'Delhi',
+          expected_exchange: 'Kanjeevaram Saree or Festive Kurta Set',
+          description: 'Flared rosewood silk Anarkali with real mirror work bodice and organza scalloped dupatta. Freshly steam-pressed.',
+          image: OUTFIT_ART_PRESETS[5].url,
+          fallbackBg: OUTFIT_ART_PRESETS[5].fallbackBg,
+          status: 'approved',
+          created_at: '2026-02-22'
+        },
+        {
+          outfit_id: 'out_7',
+          user_id: 'user_2',
+          category_id: 'cat_5',
+          title: 'Saffron Raw Silk Festive Kurta Set',
+          size: 'L',
+          condition: 'Worn Once',
+          occasion: 'Festive',
+          city: 'Jaipur',
+          expected_exchange: 'Indo-Western Jacket Set (Size L)',
+          description: 'Awaiting Admin Approval: Handloom tussar-silk saffron kurta with pintuck collar and cream aligarhi pajama.',
+          image: OUTFIT_ART_PRESETS[1].url,
+          fallbackBg: '#9E581A',
+          status: 'pending',
+          created_at: '2026-03-01'
+        }
+      ],
+      exchange_requests: [
+        {
+          request_id: 'req_1',
+          sender_id: 'user_3',
+          receiver_id: 'user_1',
+          offered_outfit_id: 'out_3',
+          requested_outfit_id: 'out_1',
+          note: 'Hi Ananya! Would love to swap my Pure Banarasi Silk Saree for your Crimson Bridal Lehenga for my cousin’s wedding next month.',
+          status: 'accepted',
+          request_date: '2026-02-25',
+          messages: [
+            { sender_id: 'user_3', text: 'Namaste Ananya! Thank you for accepting the exchange request.', time: '10:15 AM' },
+            { sender_id: 'user_1', text: 'Hi Meera! Your Banarasi saree looks gorgeous. Shall we coordinate dry-clean tags & courier/meetup?', time: '10:22 AM' }
+          ]
+        },
+        {
+          request_id: 'req_2',
+          sender_id: 'user_4',
+          receiver_id: 'user_2',
+          offered_outfit_id: 'out_5',
+          requested_outfit_id: 'out_2',
+          note: 'Hello Vikram, interested in exchanging my Emerald Jacquard Kurta Set for your Royal Ivory Sherwani.',
+          status: 'pending',
+          request_date: '2026-03-02',
+          messages: []
+        }
+      ],
+      wishlist: [
+        { wishlist_id: 'wish_1', user_id: 'user_1', outfit_id: 'out_3', created_at: '2026-02-24' },
+        { wishlist_id: 'wish_2', user_id: 'user_1', outfit_id: 'out_4', created_at: '2026-02-26' }
+      ],
+      reviews: [
+        {
+          review_id: 'rev_1',
+          reviewer_id: 'user_2',
+          reviewee_id: 'user_1',
+          rating: 5,
+          comment: 'Ananya maintained the outfit in immaculate condition with dry-cleaning tags intact. Smooth and trustworthy swap!',
+          date: '2026-02-19'
+        },
+        {
+          review_id: 'rev_2',
+          reviewer_id: 'user_1',
+          reviewee_id: 'user_3',
+          rating: 5,
+          comment: 'Meera was super responsive and helpful with measurements. Truly sustainable fashion in action.',
+          date: '2026-02-27'
+        }
+      ],
+      reports: [
+        {
+          report_id: 'rep_1',
+          reporter_id: 'user_4',
+          target_type: 'outfit',
+          target_id: 'out_7',
+          reason: 'Duplicate stock photo suspected; please verify actual garment photo before approving.',
+          status: 'open',
+          created_at: '2026-03-02'
+        }
+      ]
+    };
+
+    class VastraSwapApp {
+      constructor() {
+        this.db = this.loadDB();
+        this.route = this.getDefaultRouteForUser();
+        this.selectedOutfitId = null;
+        this.activeChatRequestId = null;
+        this.adminTab = 'overview';
+        this.customerRequestTab = 'incoming';
+        this.filters = {
+          search: '',
+          category: 'ALL',
+          size: 'ALL',
+          city: 'ALL',
+          occasion: 'ALL'
+        };
+        this.render();
+      }
+
+      loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_DATA));
+            return JSON.parse(JSON.stringify(SEED_DATA));
+          }
+          return JSON.parse(raw);
+        } catch (e) {
+          console.error('Storage error, using memory seed:', e);
+          return JSON.parse(JSON.stringify(SEED_DATA));
+        }
+      }
+
+      saveDB() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.db));
+        } catch (e) {
+          console.error('Save error:', e);
+        }
+      }
+
+      resetDemoData() {
+        localStorage.removeItem(STORAGE_KEY);
+        this.db = JSON.parse(JSON.stringify(SEED_DATA));
+        this.route = 'home';
+        this.selectedOutfitId = null;
+        this.closeModal();
+        this.closeChat();
+        this.toast('Demo database restored to initial seed state.', 'success');
+        this.render();
+      }
+
+      getCurrentUser() {
+        if (!this.db.currentUserId) return null;
+        return this.db.users.find(u => u.user_id === this.db.currentUserId) || null;
+      }
+
+      getDefaultRouteForUser() {
+        const u = this.getCurrentUser();
+        if (!u) return 'home';
+        return u.role === 'admin' ? 'admin' : 'home';
+      }
+
+      navigate(route, param = null) {
+        if (route === 'outfit-detail' && param) {
+          this.selectedOutfitId = param;
+        }
+        this.route = route;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.render();
+      }
+
+      quickLogin(userId) {
+        if (userId === 'guest') {
+          this.db.currentUserId = null;
+          this.saveDB();
+          this.toast('Switched to Guest Visitor mode.', 'info');
+          this.navigate('home');
+          return;
+        }
+        const user = this.db.users.find(u => u.user_id === userId);
+        if (!user) return;
+        if (user.status === 'blocked') {
+          this.toast('This account has been blocked by Admin.', 'error');
+          return;
+        }
+        this.db.currentUserId = user.user_id;
+        this.saveDB();
+        this.closeModal();
+        this.toast(`Welcome back, ${user.name}!`, 'success');
+        this.navigate(user.role === 'admin' ? 'admin' : 'browse');
+      }
+
+      logout() {
+        this.db.currentUserId = null;
+        this.saveDB();
+        this.closeChat();
+        this.toast('You have logged out securely.', 'info');
+        this.navigate('home');
+      }
+
+      toast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const colors = {
+          success: 'bg-charcoal text-white border-gold',
+          error: 'bg-red-900 text-white border-red-400',
+          info: 'bg-burgundy text-white border-gold-light'
+        };
+        const iconMap = {
+          success: 'check-circle-2',
+          error: 'alert-circle',
+          info: 'sparkles'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-sm animate-fade-up ${colors[type] || colors.success}`;
+        el.innerHTML = `
+          <i data-lucide="${iconMap[type]}" class="w-4 h-4 text-gold shrink-0"></i>
+          <span class="flex-1">${this.escapeHtml(message)}</span>
+        `;
+        container.appendChild(el);
+        lucide.createIcons();
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.3s ease';
+          setTimeout(() => el.remove(), 300);
+        }, 3400);
+      }
+
+      escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      getUserById(id) {
+        return this.db.users.find(u => u.user_id === id);
+      }
+
+      getCategoryById(id) {
+        return this.db.categories.find(c => c.category_id === id);
+      }
+
+      getOutfitById(id) {
+        return this.db.outfits.find(o => o.outfit_id === id);
+      }
+
+      getUserRatingStats(userId) {
+        const userReviews = this.db.reviews.filter(r => r.reviewee_id === userId);
+        if (!userReviews.length) return { avg: 'New', count: 0 };
+        const sum = userReviews.reduce((acc, r) => acc + Number(r.rating), 0);
+        return { avg: (sum / userReviews.length).toFixed(1), count: userReviews.length };
+      }
+
+      isWishlisted(outfitId) {
+        const user = this.getCurrentUser();
+        if (!user) return false;
+        return this.db.wishlist.some(w => w.user_id === user.user_id && w.outfit_id === outfitId);
+      }
+
+      toggleWishlist(outfitId, event = null) {
+        if (event) event.stopPropagation();
+        const user = this.getCurrentUser();
+        if (!user) {
+          this.openAuthModal('login', 'Sign in to save outfits to your Wishlist.');
+          return;
+        }
+        if (user.role === 'admin') {
+          this.toast('Switch to a Customer account to maintain a wishlist.', 'info');
+          return;
+        }
+        const idx = this.db.wishlist.findIndex(w => w.user_id === user.user_id && w.outfit_id === outfitId);
+        if (idx >= 0) {
+          this.db.wishlist.splice(idx, 1);
+          this.toast('Removed from your Wishlist.', 'info');
+        } else {
+          this.db.wishlist.push({
+            wishlist_id: 'wish_' + Date.now(),
+            user_id: user.user_id,
+            outfit_id: outfitId,
+            created_at: new Date().toISOString().slice(0, 10)
+          });
+          this.toast('Saved to your Wishlist!', 'success');
+        }
+        this.saveDB();
+        this.render();
+      }
+
+      // =========================================================================
+      // RENDER PIPELINE
+      // =========================================================================
+      render() {
+        this.renderNavbar();
+        const main = document.getElementById('app-main');
+        const user = this.getCurrentUser();
+
+        if (this.route === 'admin') {
+          if (!user || user.role !== 'admin') {
+            main.innerHTML = this.renderAdminGuard();
+          } else {
+            main.innerHTML = this.renderAdminDashboard();
+          }
+        } else if (this.route === 'browse') {
+          main.innerHTML = this.renderBrowsePage();
+        } else if (this.route === 'outfit-detail') {
+          main.innerHTML = this.renderOutfitDetailPage();
+        } else if (this.route === 'my-listings') {
+          main.innerHTML = user && user.role === 'customer' ? this.renderMyListingsPage() : this.renderGuestLanding();
+        } else if (this.route === 'exchanges') {
+          main.innerHTML = user && user.role === 'customer' ? this.renderExchangesPage() : this.renderGuestLanding();
+        } else if (this.route === 'wishlist') {
+          main.innerHTML = user && user.role === 'customer' ? this.renderWishlistPage() : this.renderGuestLanding();
+        } else if (this.route === 'profile') {
+          main.innerHTML = user ? this.renderProfilePage() : this.renderGuestLanding();
+        } else if (this.route === 'about') {
+          main.innerHTML = this.renderAboutPage();
+        } else if (this.route === 'contact') {
+          main.innerHTML = this.renderContactPage();
+        } else {
+          main.innerHTML = this.renderGuestLanding();
+        }
+
+        lucide.createIcons();
+      }
+
+      renderNavbar() {
+        const user = this.getCurrentUser();
+        const nav = document.getElementById('navbar');
+
+        const pendingIncomingCount = user && user.role === 'customer'
+          ? this.db.exchange_requests.filter(r => r.receiver_id === user.user_id && r.status === 'pending').length
+          : 0;
+        const wishlistCount = user && user.role === 'customer'
+          ? this.db.wishlist.filter(w => w.user_id === user.user_id).length
+          : 0;
+        const pendingApprovalsCount = this.db.outfits.filter(o => o.status === 'pending').length;
+
+        nav.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+              <!-- Brand -->
+              <div class="flex items-center gap-6">
+                <button onclick="app.navigate('home')" class="flex items-center gap-2.5 text-left group">
+                  <div class="w-9 h-9 rounded-xl heritage-gradient flex items-center justify-center border border-gold shadow-sm group-hover:scale-105 transition">
+                    <span class="font-display text-gold font-bold text-xl">V</span>
+                  </div>
+                  <div>
+                    <span class="font-display text-2xl font-bold text-burgundy tracking-tight leading-none block">Vastra<span class="text-gold">Swap</span></span>
+                    <span class="text-[10px] uppercase tracking-widest text-stone-500 font-semibold block">Circular Heritage</span>
+                  </div>
+                </button>
+
+                <!-- Primary Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1">
+                  ${this.navLink('home', 'Home', 'home')}
+                  ${this.navLink('browse', 'Browse Wardrobe', 'sparkles')}
+                  ${user && user.role === 'customer' ? `
+                    ${this.navLink('my-listings', 'My Wardrobe', 'shirt')}
+                    ${this.navLink('exchanges', 'Exchanges', 'repeat', pendingIncomingCount)}
+                    ${this.navLink('wishlist', 'Wishlist', 'heart', wishlistCount)}
+                  ` : ''}
+                  ${user && user.role === 'admin' ? `
+                    ${this.navLink('admin', 'Admin Console', 'shield-check', pendingApprovalsCount)}
+                  ` : ''}
+                  ${!user ? `
+                    ${this.navLink('about', 'How It Works', 'info')}
+                    ${this.navLink('contact', 'Contact Us', 'mail')}
+                  ` : ''}
+                </nav>
+              </div>
+
+              <!-- Right Role / Auth Controls -->
+              <div class="flex items-center gap-2.5">
+                <!-- Instant Prototype Role Switcher Pill -->
+                <div class="hidden sm:flex items-center bg-ivory border border-warmborder rounded-full p-1 text-xs">
+                  <button onclick="app.quickLogin('guest')" class="px-2.5 py-1 rounded-full font-medium transition ${!user ? 'bg-charcoal text-white shadow-xs' : 'text-stone-600 hover:text-charcoal'}">Guest</button>
+                  <button onclick="app.quickLogin('user_1')" class="px-2.5 py-1 rounded-full font-medium transition ${user && user.role === 'customer' ? 'bg-burgundy text-white shadow-xs' : 'text-stone-600 hover:text-burgundy'}">Customer</button>
+                  <button onclick="app.quickLogin('admin_1')" class="px-2.5 py-1 rounded-full font-medium transition ${user && user.role === 'admin' ? 'bg-gold text-charcoal font-semibold shadow-xs' : 'text-stone-600 hover:text-gold-dark'}">Admin</button>
+                </div>
+
+                ${user ? `
+                  <button onclick="app.navigate('profile')" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full border border-warmborder bg-white hover:bg-ivory transition">
+                    <div class="w-7 h-7 rounded-full ${user.role === 'admin' ? 'gold-shimmer text-charcoal' : 'heritage-gradient text-gold'} flex items-center justify-center font-bold text-xs">
+                      ${this.escapeHtml(user.name.charAt(0))}
+                    </div>
+                    <span class="text-xs font-semibold text-charcoal max-w-[110px] truncate hidden md:inline">${this.escapeHtml(user.name.split(' ')[0])}</span>
+                  </button>
+                  <button onclick="app.logout()" title="Logout" class="p-2 rounded-full text-stone-500 hover:text-burgundy hover:bg-burgundy-tint transition">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                  </button>
+                ` : `
+                  <button onclick="app.openAuthModal('login')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-burgundy hover:bg-burgundy-tint transition">
+                    Log In
+                  </button>
+                  <button onclick="app.openAuthModal('register')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-burgundy hover:bg-burgundy-dark text-white shadow-sm transition">
+                    Join Free
+                  </button>
+                `}
+              </div>
+            </div>
+
+            <!-- Mobile Sub-nav -->
+            <div class="flex lg:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar text-xs">
+              ${this.navLink('home', 'Home', 'home')}
+              ${this.navLink('browse', 'Browse', 'sparkles')}
+              ${user && user.role === 'customer' ? `
+                ${this.navLink('my-listings', 'My Wardrobe', 'shirt')}
+                ${this.navLink('exchanges', 'Exchanges', 'repeat', pendingIncomingCount)}
+                ${this.navLink('wishlist', 'Wishlist', 'heart', wishlistCount)}
+              ` : ''}
+              ${user && user.role === 'admin' ? `
+                ${this.navLink('admin', 'Admin', 'shield-check', pendingApprovalsCount)}
+              ` : ''}
+              <button onclick="app.quickLogin('user_1')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-burgundy-tint text-burgundy font-medium">Demo Customer</button>
+              <button onclick="app.quickLogin('admin_1')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-gold-tint text-gold-dark font-medium">Demo Admin</button>
+            </div>
+          </div>
+        `;
+      }
+
+      navLink(route, label, icon, badge = 0) {
+        const active = this.route === route;
+        return `
+          <button onclick="app.navigate('${route}')" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+            active
+              ? 'bg-burgundy-tint text-burgundy border border-burgundy/20'
+              : 'text-stone-600 hover:text-burgundy hover:bg-ivory'
+          }">
+            <i data-lucide="${icon}" class="w-3.5 h-3.5"></i>
+            <span>${label}</span>
+            ${badge > 0 ? `<span class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-burgundy text-white">${badge}</span>` : ''}
+          </button>
+        `;
+      }
+
+      // =========================================================================
+      // 1. GUEST & LANDING EXPERIENCE
+      // =========================================================================
+      renderGuestLanding() {
+        const user = this.getCurrentUser();
+        const approvedOutfits = this.db.outfits.filter(o => o.status === 'approved').slice(0, 4);
+
+        return `
+          <!-- Hero Section -->
+          <section class="relative overflow-hidden heritage-gradient text-white">
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#DFC068 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-semibold tracking-wide">
+                    <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+                    <span>Sustainable Festive Fashion • Zero-Cost Wardrobe Refresh</span>
+                  </div>
+                  <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                    Give Your Cherished <span class="text-gold italic">Traditional Attire</span> a Second Celebration.
+                  </h1>
+                  <p class="text-stone-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    Wedding lehengas, Banarasi sarees, and royal sherwanis are worn once and locked away for years. VastraSwap connects verified Indian wardrobes so you can exchange traditional outfits sustainably and affordably.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <button onclick="app.navigate('browse')" class="px-6 py-3.5 rounded-xl gold-shimmer text-charcoal font-bold text-sm shadow-lg hover:brightness-105 transition flex items-center gap-2">
+                      <i data-lucide="sparkles" class="w-4 h-4"></i>
+                      <span>Explore Traditional Outfits</span>
+                    </button>
+                    ${user && user.role === 'customer' ? `
+                      <button onclick="app.navigate('my-listings')" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm transition flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-4 h-4 text-gold"></i>
+                        <span>List Your Outfit</span>
+                      </button>
+                    ` : `
+                      <button onclick="app.openAuthModal('register')" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm transition flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-gold"></i>
+                        <span>Register & List Outfit</span>
+                      </button>
+                    `}
+                  </div>
+
+                  <!-- 1-Click Demo Access Banner -->
+                  <div class="pt-4 border-t border-white/15">
+                    <p class="text-xs text-gold-light font-medium mb-2.5">Interactive Prototype — Instant 1-Click Role Access:</p>
+                    <div class="flex flex-wrap gap-2.5">
+                      <button onclick="app.quickLogin('user_1')" class="px-3.5 py-2 rounded-lg bg-white text-burgundy font-semibold text-xs hover:bg-ivory transition shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Demo Customer (Ananya)
+                      </button>
+                      <button onclick="app.quickLogin('user_2')" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-xs transition flex items-center gap-1.5">
+                        <i data-lucide="user" class="w-3.5 h-3.5 text-gold"></i> Demo Customer (Vikram)
+                      </button>
+                      <button onclick="app.quickLogin('admin_1')" class="px-3.5 py-2 rounded-lg bg-charcoal/80 hover:bg-charcoal text-gold border border-gold/50 font-semibold text-xs transition flex items-center gap-1.5">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i> Demo Admin Portal
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hero Right Visual Showcase Card -->
+                <div class="lg:col-span-5">
+                  <div class="bg-white/10 backdrop-blur-md border border-gold/30 rounded-2xl p-5 shadow-2xl">
+                    <div class="grid grid-cols-2 gap-3.5">
+                      ${approvedOutfits.slice(0, 2).map(o => `
+                        <div onclick="app.navigate('outfit-detail', '${o.outfit_id}')" class="cursor-pointer group bg-white rounded-xl overflow-hidden text-charcoal shadow-md">
+                          <div class="h-44 overflow-hidden relative bg-stone-200">
+                            <img src="${this.escapeHtml(o.image)}" alt="${this.escapeHtml(o.title)}"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/400x500/6B1D2F/FAF6F0?text=${encodeURIComponent(o.title)}';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-burgundy text-white">${this.escapeHtml(o.occasion)}</span>
+                          </div>
+                          <div class="p-3">
+                            <p class="font-display font-bold text-base leading-snug truncate">${this.escapeHtml(o.title)}</p>
+                            <p class="text-[11px] text-stone-500 mt-0.5">${this.escapeHtml(o.city)} • Size ${this.escapeHtml(o.size)}</p>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                    <div class="mt-4 bg-charcoal/70 rounded-xl p-3.5 border border-gold/25 flex items-center justify-between text-xs">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center">
+                          <i data-lucide="repeat" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                          <p class="font-semibold text-white">Peer-to-Peer Outfit Barter</p>
+                          <p class="text-stone-300 text-[11px]">No heavy spending • Direct verified owner swap</p>
+                        </div>
+                      </div>
+                      <span class="text-gold font-bold">${this.db.outfits.filter(o => o.status === 'approved').length} Live</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Why VastraSwap / Value Pillars -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="bg-white rounded-2xl p-6 border border-warmborder shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-burgundy-tint text-burgundy flex items-center justify-center mb-3">
+                  <i data-lucide="wallet" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-charcoal">Zero-Budget Festive Refresh</h3>
+                <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+                  Swap an outfit you’ve already worn at a family wedding for a fresh designer ensemble without spending ₹15,000–₹60,000 again.
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-warmborder shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-gold-tint text-gold-dark flex items-center justify-center mb-3">
+                  <i data-lucide="sprout" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-charcoal">Circular Textile Sustainability</h3>
+                <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+                  Extend the lifecycle of handcrafted Banarasi silks, zardozi lehengas, and sherwanis while cutting down wardrobe clutter.
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-warmborder shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-burgundy-tint text-burgundy flex items-center justify-center mb-3">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-charcoal">Moderated & Trust-First</h3>
+                <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+                  Every listing undergoes Admin moderation, transparent garment condition ratings, user reviews, and post-acceptance direct chat.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Featured Outfits Preview -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Curated Community Wardrobe</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-1">Featured Outfits Ready for Exchange</h2>
+              </div>
+              <button onclick="app.navigate('browse')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy hover:text-burgundy-dark">
+                <span>View Full Catalog & Filters</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${approvedOutfits.map(outfit => this.renderOutfitCard(outfit)).join('')}
+            </div>
+          </section>
+
+          <!-- 4-Step Workflow Section -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+            <div class="bg-white rounded-3xl border border-warmborder p-8 sm:p-10 shadow-xs">
+              <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Seamless Digital Workflow</span>
+                <h2 class="font-display text-3xl font-bold text-charcoal mt-1">How VastraSwap Exchange Works</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${[
+                  { step: '01', title: 'List Your Outfit', desc: 'Upload clear photos, category, size, condition rating, and what outfit style you wish to receive.' },
+                  { step: '02', title: 'Discover & Filter', desc: 'Browse verified listings by Bridal Lehenga, Sherwani, Silk Saree, Anarkali, city, or occasion.' },
+                  { step: '03', title: 'Propose a Swap', desc: 'Select one of your listed outfits to offer in exchange and send a formal request to the owner.' },
+                  { step: '04', title: 'Connect & Review', desc: 'Once accepted, coordinate logistics in built-in chat, complete the swap, and rate your experience.' }
+                ].map(item => `
+                  <div class="p-5 rounded-2xl bg-ivory border border-warmborder/80">
+                    <span class="font-display text-3xl font-bold text-gold">${item.step}</span>
+                    <h4 class="font-bold text-charcoal mt-2">${item.title}</h4>
+                    <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      // =========================================================================
+      // 2. BROWSE & FILTER OUTFITS (GUEST & CUSTOMER)
+      // =========================================================================
+      renderBrowsePage() {
+        const user = this.getCurrentUser();
+        const activeCategories = this.db.categories.filter(c => c.status === 'active');
+        const activeCategoryIds = new Set(activeCategories.map(c => c.category_id));
+
+        // Only approved outfits from active categories & active users
+        let outfits = this.db.outfits.filter(o => {
+          const owner = this.getUserById(o.user_id);
+          return o.status === 'approved' && activeCategoryIds.has(o.category_id) && owner && owner.status === 'active';
+        });
+
+        // Apply Search & Filters
+        if (this.filters.search.trim()) {
+          const q = this.filters.search.toLowerCase();
+          outfits = outfits.filter(o =>
+            o.title.toLowerCase().includes(q) ||
+            o.description.toLowerCase().includes(q) ||
+            o.city.toLowerCase().includes(q) ||
+            o.expected_exchange.toLowerCase().includes(q)
+          );
+        }
+        if (this.filters.category !== 'ALL') {
+          outfits = outfits.filter(o => o.category_id === this.filters.category);
+        }
+        if (this.filters.size !== 'ALL') {
+          outfits = outfits.filter(o => o.size === this.filters.size);
+        }
+        if (this.filters.city !== 'ALL') {
+          outfits = outfits.filter(o => o.city === this.filters.city);
+        }
+        if (this.filters.occasion !== 'ALL') {
+          outfits = outfits.filter(o => o.occasion === this.filters.occasion);
+        }
+
+        const cities = [...new Set(this.db.outfits.map(o => o.city))];
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal">Explore Traditional Wardrobe</h1>
+                <p class="text-sm text-stone-600 mt-1">
+                  ${!user
+                    ? 'Browsing as Guest — Register or sign in to view full owner details and propose an outfit exchange.'
+                    : `Signed in as ${this.escapeHtml(user.name)} (${user.city}) — Click any outfit to propose a peer-to-peer swap.`}
+                </p>
+              </div>
+              ${user && user.role === 'customer' ? `
+                <button onclick="app.openOutfitFormModal()" class="self-start md:self-auto px-5 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-semibold shadow-sm flex items-center gap-2 transition">
+                  <i data-lucide="plus" class="w-4 h-4 text-gold"></i>
+                  <span>Upload Outfit Listing</span>
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white rounded-2xl border border-warmborder p-4 sm:p-5 shadow-xs mb-8">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                <div class="lg:col-span-2 relative">
+                  <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" value="${this.escapeHtml(this.filters.search)}"
+                    oninput="app.updateFilter('search', this.value)"
+                    placeholder="Search lehenga, banarasi, embroidery..."
+                    class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-warmborder bg-ivory/60 text-sm focus:outline-none focus:border-burgundy" />
+                </div>
+
+                <select onchange="app.updateFilter('category', this.value)" class="px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/60 text-sm focus:outline-none focus:border-burgundy">
+                  <option value="ALL" ${this.filters.category === 'ALL' ? 'selected' : ''}>All Categories</option>
+                  ${activeCategories.map(c => `
+                    <option value="${c.category_id}" ${this.filters.category === c.category_id ? 'selected' : ''}>${this.escapeHtml(c.category_name)}</option>
+                  `).join('')}
+                </select>
+
+                <select onchange="app.updateFilter('size', this.value)" class="px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/60 text-sm focus:outline-none focus:border-burgundy">
+                  <option value="ALL" ${this.filters.size === 'ALL' ? 'selected' : ''}>All Sizes</option>
+                  ${['XS', 'S', 'M', 'L', 'XL', 'Free Size'].map(s => `
+                    <option value="${s}" ${this.filters.size === s ? 'selected' : ''}>Size: ${s}</option>
+                  `).join('')}
+                </select>
+
+                <select onchange="app.updateFilter('city', this.value)" class="px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/60 text-sm focus:outline-none focus:border-burgundy">
+                  <option value="ALL" ${this.filters.city === 'ALL' ? 'selected' : ''}>All Cities</option>
+                  ${cities.map(city => `
+                    <option value="${this.escapeHtml(city)}" ${this.filters.city === city ? 'selected' : ''}>${this.escapeHtml(city)}</option>
+                  `).join('')}
+                </select>
+
+                <select onchange="app.updateFilter('occasion', this.value)" class="px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/60 text-sm focus:outline-none focus:border-burgundy">
+                  <option value="ALL" ${this.filters.occasion === 'ALL' ? 'selected' : ''}>All Occasions</option>
+                  ${['Wedding', 'Festive', 'Sangeet'].map(occ => `
+                    <option value="${occ}" ${this.filters.occasion === occ ? 'selected' : ''}>${occ}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-warmborder/60 text-xs text-stone-500">
+                <span>Showing <strong class="text-charcoal">${outfits.length}</strong> verified outfits</span>
+                <button onclick="app.resetFilters()" class="text-burgundy hover:underline font-medium">Clear Filters</button>
+              </div>
+            </div>
+
+            <!-- Grid -->
+            ${outfits.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-warmborder p-12 text-center">
+                <i data-lucide="search-x" class="w-10 h-10 text-stone-400 mx-auto mb-3"></i>
+                <h3 class="font-display text-2xl font-bold text-charcoal">No matching outfits found</h3>
+                <p class="text-sm text-stone-500 mt-1">Try broadening your category, size, or city filters.</p>
+                <button onclick="app.resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold">Reset All Filters</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                ${outfits.map(o => this.renderOutfitCard(o)).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      updateFilter(key, val) {
+        this.filters[key] = val;
+        this.render();
+      }
+
+      resetFilters() {
+        this.filters = { search: '', category: 'ALL', size: 'ALL', city: 'ALL', occasion: 'ALL' };
+        this.render();
+      }
+
+      renderOutfitCard(outfit) {
+        const cat = this.getCategoryById(outfit.category_id);
+        const owner = this.getUserById(outfit.user_id);
+        const user = this.getCurrentUser();
+        const wishlisted = this.isWishlisted(outfit.outfit_id);
+        const isOwn = user && user.user_id === outfit.user_id;
+
+        return `
+          <div onclick="app.navigate('outfit-detail', '${outfit.outfit_id}')"
+               class="group cursor-pointer bg-white rounded-2xl border border-warmborder overflow-hidden shadow-xs hover:shadow-lg hover:border-gold transition duration-300 flex flex-col">
+            <div class="relative h-64 bg-stone-200 overflow-hidden">
+              <img src="${this.escapeHtml(outfit.image)}" alt="${this.escapeHtml(outfit.title)}"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x750/${(outfit.fallbackBg || '#6B1D2F').replace('#','')}/FAF6F0?text=${encodeURIComponent(outfit.title)}';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-burgundy/95 text-white shadow-xs">
+                  ${this.escapeHtml(cat ? cat.category_name : 'Traditional')}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/95 text-charcoal shadow-xs">
+                  ${this.escapeHtml(outfit.occasion)}
+                </span>
+              </div>
+
+              <button onclick="app.toggleWishlist('${outfit.outfit_id}', event)"
+                      title="${wishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}"
+                      class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition">
+                <i data-lucide="heart" class="w-4 h-4 ${wishlisted ? 'fill-burgundy text-burgundy' : 'text-stone-600'}"></i>
+              </button>
+
+              ${isOwn ? `
+                <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-gold text-charcoal">
+                  Your Listing
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                  <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-burgundy"></i> ${this.escapeHtml(outfit.city)}</span>
+                  <span class="font-semibold text-charcoal bg-ivory px-2 py-0.5 rounded-md border border-warmborder">Size ${this.escapeHtml(outfit.size)}</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-charcoal group-hover:text-burgundy transition line-clamp-1">
+                  ${this.escapeHtml(outfit.title)}
+                </h3>
+                <p class="text-xs text-stone-500 mt-1 line-clamp-2">${this.escapeHtml(outfit.description)}</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-warmborder/70">
+                <p class="text-[11px] text-stone-500">
+                  <span class="font-semibold text-gold-dark">Seeking:</span>
+                  <span class="line-clamp-1">${this.escapeHtml(outfit.expected_exchange)}</span>
+                </p>
+                <div class="flex items-center justify-between mt-2.5">
+                  <span class="text-[11px] text-stone-500">
+                    ${user ? `Owner: <strong class="text-charcoal">${this.escapeHtml(owner ? owner.name.split(' ')[0] : 'Member')}</strong>` : 'Sign in for owner info'}
+                  </span>
+                  <span class="text-xs font-semibold text-burgundy group-hover:translate-x-0.5 transition inline-flex items-center gap-1">
+                    Inspect <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 3. OUTFIT DETAILS PAGE (GUEST LIMITED VS CUSTOMER FULL ACCESS)
+      // =========================================================================
+      renderOutfitDetailPage() {
+        const outfit = this.getOutfitById(this.selectedOutfitId) || this.db.outfits[0];
+        if (!outfit) return this.renderBrowsePage();
+
+        const user = this.getCurrentUser();
+        const owner = this.getUserById(outfit.user_id);
+        const cat = this.getCategoryById(outfit.category_id);
+        const ownerStats = owner ? this.getUserRatingStats(owner.user_id) : { avg: 'New', count: 0 };
+        const wishlisted = this.isWishlisted(outfit.outfit_id);
+        const isOwn = user && user.user_id === outfit.user_id;
+
+        const existingReq = user && user.role === 'customer'
+          ? this.db.exchange_requests.find(r => r.sender_id === user.user_id && r.requested_outfit_id === outfit.outfit_id && ['pending', 'accepted'].includes(r.status))
+          : null;
+
+        return `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-up">
+            <button onclick="app.navigate('browse')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-burgundy mb-6">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Wardrobe Catalog
+            </button>
+
+            <div class="bg-white rounded-3xl border border-warmborder shadow-sm overflow-hidden">
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Image -->
+                <div class="lg:col-span-5 bg-stone-100 relative min-h-[380px]">
+                  <img src="${this.escapeHtml(outfit.image)}" alt="${this.escapeHtml(outfit.title)}"
+                       onerror="this.onerror=null;this.src='https://placehold.co/600x800/${(outfit.fallbackBg || '#6B1D2F').replace('#','')}/FAF6F0?text=${encodeURIComponent(outfit.title)}';"
+                       class="w-full h-full object-cover" />
+                  <span class="absolute top-4 left-4 px-3 py-1 rounded-xl text-xs font-bold bg-burgundy text-white shadow">
+                    ${this.escapeHtml(cat ? cat.category_name : 'Traditional')}
+                  </span>
+                </div>
+
+                <!-- Right Details -->
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div class="flex items-center gap-2 text-xs font-semibold">
+                        <span class="px-2.5 py-1 rounded-lg bg-gold-tint text-gold-dark border border-gold/30">${this.escapeHtml(outfit.occasion)}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-ivory text-charcoal border border-warmborder">Size: ${this.escapeHtml(outfit.size)}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">${this.escapeHtml(outfit.condition)}</span>
+                      </div>
+
+                      <div class="flex items-center gap-2">
+                        <button onclick="app.toggleWishlist('${outfit.outfit_id}')" class="p-2 rounded-xl border border-warmborder hover:bg-burgundy-tint transition" title="Wishlist">
+                          <i data-lucide="heart" class="w-4 h-4 ${wishlisted ? 'fill-burgundy text-burgundy' : 'text-stone-600'}"></i>
+                        </button>
+                        ${user && user.role === 'customer' && !isOwn ? `
+                          <button onclick="app.openReportModal('outfit', '${outfit.outfit_id}', '${this.escapeHtml(outfit.title)}')" class="p-2 rounded-xl border border-warmborder hover:bg-red-50 text-stone-500 hover:text-red-700 transition" title="Report Listing">
+                            <i data-lucide="flag" class="w-4 h-4"></i>
+                          </button>
+                        ` : ''}
+                      </div>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-2">${this.escapeHtml(outfit.title)}</h1>
+                    <p class="text-xs text-stone-500 mt-1 flex items-center gap-1.5">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-burgundy"></i> Located in <strong>${this.escapeHtml(outfit.city)}</strong> • Listed on ${this.escapeHtml(outfit.created_at)}
+                    </p>
+
+                    <div class="mt-5">
+                      <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400">Garment Craftsmanship & Description</h3>
+                      <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">${this.escapeHtml(outfit.description)}</p>
+                    </div>
+
+                    <div class="mt-5 p-4 rounded-2xl bg-gold-tint/70 border border-gold/30">
+                      <h4 class="text-xs font-bold uppercase tracking-wider text-gold-dark flex items-center gap-1.5">
+                        <i data-lucide="repeat" class="w-3.5 h-3.5"></i> Expected Exchange Preference
+                      </h4>
+                      <p class="text-sm font-semibold text-charcoal mt-1">${this.escapeHtml(outfit.expected_exchange)}</p>
+                    </div>
+
+                    <!-- Role-Based Owner Info Block -->
+                    <div class="mt-6 pt-5 border-t border-warmborder">
+                      ${!user ? `
+                        <!-- Guest Restricted View -->
+                        <div class="p-4 rounded-2xl bg-burgundy-tint border border-burgundy/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div>
+                            <p class="text-sm font-bold text-burgundy flex items-center gap-1.5">
+                              <i data-lucide="lock" class="w-4 h-4"></i> Member Details & Exchange Protected
+                            </p>
+                            <p class="text-xs text-stone-600 mt-0.5">
+                              Guest visitors can preview outfit specs. Register or sign in to view owner profile, ratings, and propose a clothing swap.
+                            </p>
+                          </div>
+                          <div class="flex gap-2 shrink-0">
+                            <button onclick="app.openAuthModal('login')" class="px-4 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold hover:bg-burgundy-dark">Sign In</button>
+                            <button onclick="app.quickLogin('user_1')" class="px-3 py-2 rounded-xl bg-white border border-burgundy text-burgundy text-xs font-semibold hover:bg-ivory">1-Click Demo</button>
+                          </div>
+                        </div>
+                      ` : `
+                        <!-- Registered User / Admin Full Owner View -->
+                        <div class="flex items-center justify-between bg-ivory p-4 rounded-2xl border border-warmborder">
+                          <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full heritage-gradient text-gold flex items-center justify-center font-display font-bold text-lg">
+                              ${this.escapeHtml(owner ? owner.name.charAt(0) : 'U')}
+                            </div>
+                            <div>
+                              <p class="text-sm font-bold text-charcoal">${this.escapeHtml(owner ? owner.name : 'Verified Member')}</p>
+                              <p class="text-xs text-stone-500">${this.escapeHtml(owner ? owner.city : outfit.city)} • ★ ${ownerStats.avg} (${ownerStats.count} swap reviews)</p>
+                            </div>
+                          </div>
+                          ${user.role === 'customer' && !isOwn ? `
+                            <button onclick="app.openReportModal('user', '${owner.user_id}', '${this.escapeHtml(owner.name)}')" class="text-xs text-stone-500 hover:text-red-700 underline">
+                              Report User
+                            </button>
+                          ` : ''}
+                        </div>
+                      `}
+                    </div>
+                  </div>
+
+                  <!-- Primary Action Footer -->
+                  <div class="mt-6 pt-4 border-t border-warmborder flex flex-wrap items-center gap-3">
+                    ${!user ? `
+                      <button onclick="app.openAuthModal('register')" class="w-full sm:w-auto flex-1 py-3.5 px-6 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white font-semibold text-sm shadow transition flex items-center justify-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-gold"></i> Register to Propose Exchange
+                      </button>
+                    ` : isOwn ? `
+                      <button onclick="app.openOutfitFormModal('${outfit.outfit_id}')" class="flex-1 py-3 px-5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-stone-800 transition flex items-center justify-center gap-2">
+                        <i data-lucide="edit-3" class="w-4 h-4 text-gold"></i> Edit Your Listing
+                      </button>
+                      <button onclick="app.navigate('my-listings')" class="py-3 px-5 rounded-xl border border-warmborder text-sm font-semibold hover:bg-ivory">
+                        Manage My Wardrobe
+                      </button>
+                    ` : user.role === 'admin' ? `
+                      <button onclick="app.navigate('admin')" class="flex-1 py-3 px-5 rounded-xl gold-shimmer text-charcoal text-sm font-bold">
+                        Manage in Admin Console
+                      </button>
+                    ` : existingReq ? `
+                      <button onclick="app.navigate('exchanges')" class="flex-1 py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i> Request Already ${existingReq.status.toUpperCase()} — View in Exchanges
+                      </button>
+                    ` : `
+                      <button onclick="app.openSendExchangeModal('${outfit.outfit_id}')" class="flex-1 py-3.5 px-6 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-sm font-semibold shadow-md transition flex items-center justify-center gap-2">
+                        <i data-lucide="repeat" class="w-4 h-4 text-gold"></i> Send Exchange Request
+                      </button>
+                    `}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 4. CUSTOMER: MY LISTINGS / UPLOAD OUTFIT
+      // =========================================================================
+      renderMyListingsPage() {
+        const user = this.getCurrentUser();
+        const myOutfits = this.db.outfits.filter(o => o.user_id === user.user_id);
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-up">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Customer Wardrobe</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-1">My Uploaded Outfits</h1>
+                <p class="text-sm text-stone-600 mt-1">List traditional outfits you are ready to swap. New listings go live after quick Admin approval.</p>
+              </div>
+              <button onclick="app.openOutfitFormModal()" class="px-5 py-3 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-semibold shadow flex items-center gap-2 self-start">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-gold"></i> Add New Traditional Outfit
+              </button>
+            </div>
+
+            ${myOutfits.length === 0 ? `
+              <div class="bg-white rounded-3xl border border-warmborder p-12 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-burgundy-tint text-burgundy flex items-center justify-center mx-auto mb-4">
+                  <i data-lucide="shirt" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-charcoal">Your wardrobe is empty</h3>
+                <p class="text-sm text-stone-500 max-w-md mx-auto mt-1">Upload at least one traditional outfit so you can offer it when requesting swaps from other members.</p>
+                <button onclick="app.openOutfitFormModal()" class="mt-5 px-6 py-3 rounded-xl bg-burgundy text-white text-xs font-semibold">Upload Your First Outfit</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${myOutfits.map(o => {
+                  const cat = this.getCategoryById(o.category_id);
+                  const badgeStyle = o.status === 'approved'
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : o.status === 'pending'
+                      ? 'bg-amber-100 text-amber-800 border-amber-200'
+                      : 'bg-red-100 text-red-800 border-red-200';
+                  return `
+                    <div class="bg-white rounded-2xl border border-warmborder overflow-hidden shadow-xs flex flex-col">
+                      <div class="h-52 relative bg-stone-200">
+                        <img src="${this.escapeHtml(o.image)}" alt="${this.escapeHtml(o.title)}"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x500/6B1D2F/FAF6F0?text=${encodeURIComponent(o.title)}';"
+                             class="w-full h-full object-cover" />
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase border ${badgeStyle}">
+                          ${this.escapeHtml(o.status)}
+                        </span>
+                      </div>
+                      <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <p class="text-xs font-semibold text-burgundy">${this.escapeHtml(cat ? cat.category_name : '')} • Size ${this.escapeHtml(o.size)} • ${this.escapeHtml(o.city)}</p>
+                          <h3 class="font-display text-xl font-bold text-charcoal mt-1">${this.escapeHtml(o.title)}</h3>
+                          <p class="text-xs text-stone-500 mt-1 line-clamp-2">${this.escapeHtml(o.description)}</p>
+                          <p class="text-xs text-stone-700 mt-2.5 bg-ivory p-2.5 rounded-xl border border-warmborder">
+                            <strong>Seeking:</strong> ${this.escapeHtml(o.expected_exchange)}
+                          </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-warmborder flex items-center gap-2">
+                          <button onclick="app.openOutfitFormModal('${o.outfit_id}')" class="flex-1 py-2 px-3 rounded-xl border border-warmborder hover:bg-ivory text-xs font-semibold text-charcoal flex items-center justify-center gap-1.5">
+                            <i data-lucide="edit-2" class="w-3.5 h-3.5"></i> Edit
+                          </button>
+                          <button onclick="app.deleteOwnOutfit('${o.outfit_id}')" class="py-2 px-3 rounded-xl border border-red-200 hover:bg-red-50 text-xs font-semibold text-red-700 flex items-center justify-center gap-1.5">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      deleteOwnOutfit(outfitId) {
+        const user = this.getCurrentUser();
+        if (!user) return;
+        this.db.outfits = this.db.outfits.filter(o => !(o.outfit_id === outfitId && o.user_id === user.user_id));
+        this.saveDB();
+        this.toast('Outfit listing deleted from your wardrobe.', 'info');
+        this.render();
+      }
+
+      // =========================================================================
+      // 5. CUSTOMER: EXCHANGE REQUESTS (INCOMING / OUTGOING + CHAT + REVIEW)
+      // =========================================================================
+      renderExchangesPage() {
+        const user = this.getCurrentUser();
+        const incoming = this.db.exchange_requests.filter(r => r.receiver_id === user.user_id);
+        const outgoing = this.db.exchange_requests.filter(r => r.sender_id === user.user_id);
+        const list = this.customerRequestTab === 'incoming' ? incoming : outgoing;
+
+        return `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-up">
+            <div class="mb-6">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Peer-to-Peer Barter Center</span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-1">Exchange Requests & Coordination</h1>
+              <p class="text-sm text-stone-600 mt-1">Accept or reject incoming offers, chat with accepted swap partners, and leave verified reviews after completion.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-2 border-b border-warmborder pb-3 mb-6">
+              <button onclick="app.customerRequestTab='incoming'; app.render();" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+                this.customerRequestTab === 'incoming' ? 'bg-burgundy text-white' : 'bg-white text-stone-600 border border-warmborder'
+              }">
+                <span>Incoming Requests</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] ${this.customerRequestTab === 'incoming' ? 'bg-gold text-charcoal' : 'bg-ivory'}">${incoming.length}</span>
+              </button>
+              <button onclick="app.customerRequestTab='outgoing'; app.render();" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+                this.customerRequestTab === 'outgoing' ? 'bg-burgundy text-white' : 'bg-white text-stone-600 border border-warmborder'
+              }">
+                <span>Outgoing Requests</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] ${this.customerRequestTab === 'outgoing' ? 'bg-gold text-charcoal' : 'bg-ivory'}">${outgoing.length}</span>
+              </button>
+            </div>
+
+            ${list.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-warmborder p-12 text-center">
+                <i data-lucide="repeat" class="w-10 h-10 text-stone-400 mx-auto mb-3"></i>
+                <h3 class="font-display text-2xl font-bold text-charcoal">No ${this.customerRequestTab} exchange requests yet</h3>
+                <p class="text-sm text-stone-500 mt-1">Browse the catalog and propose an exchange using one of your listed outfits.</p>
+                <button onclick="app.navigate('browse')" class="mt-4 px-5 py-2.5 rounded-xl bg-burgundy text-white text-xs font-semibold">Explore Outfits</button>
+              </div>
+            ` : `
+              <div class="space-y-4">
+                ${list.map(req => this.renderExchangeCard(req, this.customerRequestTab === 'incoming')).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      renderExchangeCard(req, isIncoming) {
+        const user = this.getCurrentUser();
+        const partner = this.getUserById(isIncoming ? req.sender_id : req.receiver_id);
+        const offeredOutfit = this.getOutfitById(req.offered_outfit_id);
+        const requestedOutfit = this.getOutfitById(req.requested_outfit_id);
+
+        const statusBadge = {
+          pending: 'bg-amber-100 text-amber-800 border-amber-200',
+          accepted: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          rejected: 'bg-red-100 text-red-800 border-red-200',
+          cancelled: 'bg-stone-200 text-stone-700 border-stone-300',
+          completed: 'bg-burgundy-tint text-burgundy border-burgundy/30'
+        }[req.status] || 'bg-stone-100';
+
+        const alreadyReviewed = partner && this.db.reviews.some(r => r.reviewer_id === user.user_id && r.reviewee_id === partner.user_id && r.request_id === req.request_id);
+
+        return `
+          <div class="bg-white rounded-2xl border border-warmborder p-5 sm:p-6 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-warmborder">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase border ${statusBadge}">${this.escapeHtml(req.status)}</span>
+                <span class="text-xs text-stone-500">Request #${this.escapeHtml(req.request_id)} • ${this.escapeHtml(req.request_date)}</span>
+              </div>
+              <div class="text-xs font-semibold text-charcoal">
+                ${isIncoming ? 'From:' : 'To:'} <span class="text-burgundy">${this.escapeHtml(partner ? partner.name : 'Member')}</span> (${this.escapeHtml(partner ? partner.city : '')})
+              </div>
+            </div>
+
+            <!-- Swap Visual Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center my-4">
+              <div class="md:col-span-5 p-3.5 rounded-xl bg-ivory border border-warmborder flex items-center gap-3">
+                <img src="${this.escapeHtml(offeredOutfit ? offeredOutfit.image : '')}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/120x120/6B1D2F/FAF6F0?text=Outfit';"
+                     class="w-16 h-16 rounded-lg object-cover shrink-0 bg-stone-200" />
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-gold-dark">${isIncoming ? 'They Offer' : 'You Offered'}</span>
+                  <p class="font-display font-bold text-lg text-charcoal truncate">${this.escapeHtml(offeredOutfit ? offeredOutfit.title : 'Removed Outfit')}</p>
+                  <p class="text-xs text-stone-500">Size ${this.escapeHtml(offeredOutfit ? offeredOutfit.size : '-')} • ${this.escapeHtml(offeredOutfit ? offeredOutfit.condition : '')}</p>
+                </div>
+              </div>
+
+              <div class="md:col-span-1 flex justify-center">
+                <div class="w-9 h-9 rounded-full bg-burgundy-tint text-burgundy flex items-center justify-center">
+                  <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                </div>
+              </div>
+
+              <div class="md:col-span-5 p-3.5 rounded-xl bg-ivory border border-warmborder flex items-center gap-3">
+                <img src="${this.escapeHtml(requestedOutfit ? requestedOutfit.image : '')}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/120x120/6B1D2F/FAF6F0?text=Outfit';"
+                     class="w-16 h-16 rounded-lg object-cover shrink-0 bg-stone-200" />
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-burgundy">${isIncoming ? 'For Your Outfit' : 'You Requested'}</span>
+                  <p class="font-display font-bold text-lg text-charcoal truncate">${this.escapeHtml(requestedOutfit ? requestedOutfit.title : 'Removed Outfit')}</p>
+                  <p class="text-xs text-stone-500">Size ${this.escapeHtml(requestedOutfit ? requestedOutfit.size : '-')} • ${this.escapeHtml(requestedOutfit ? requestedOutfit.condition : '')}</p>
+                </div>
+              </div>
+            </div>
+
+            ${req.note ? `
+              <p class="text-xs text-stone-600 bg-stone-50 px-3.5 py-2.5 rounded-xl border border-stone-200/70 italic mb-4">
+                "${this.escapeHtml(req.note)}"
+              </p>
+            ` : ''}
+
+            <!-- Action Buttons based on Status & Direction -->
+            <div class="flex flex-wrap items-center justify-end gap-2.5">
+              ${req.status === 'pending' && isIncoming ? `
+                <button onclick="app.updateExchangeStatus('${req.request_id}', 'rejected')" class="px-4 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">
+                  Reject Offer
+                </button>
+                <button onclick="app.updateExchangeStatus('${req.request_id}', 'accepted')" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i> Accept Exchange
+                </button>
+              ` : ''}
+
+              ${req.status === 'pending' && !isIncoming ? `
+                <button onclick="app.updateExchangeStatus('${req.request_id}', 'cancelled')" class="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-100 text-xs font-semibold">
+                  Cancel Request
+                </button>
+              ` : ''}
+
+              ${req.status === 'accepted' ? `
+                <button onclick="app.openChat('${req.request_id}')" class="px-4 py-2 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5 text-gold"></i>
+                  <span>Chat with ${this.escapeHtml(partner ? partner.name.split(' ')[0] : 'Partner')} (${(req.messages || []).length})</span>
+                </button>
+                <button onclick="app.updateExchangeStatus('${req.request_id}', 'completed')" class="px-4 py-2 rounded-xl gold-shimmer text-charcoal text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="award" class="w-3.5 h-3.5"></i> Mark Swap Completed
+                </button>
+              ` : ''}
+
+              ${req.status === 'completed' ? `
+                <button onclick="app.openChat('${req.request_id}')" class="px-3.5 py-2 rounded-xl border border-warmborder text-xs font-semibold text-stone-700 hover:bg-ivory">
+                  View Chat History
+                </button>
+                ${!alreadyReviewed && partner ? `
+                  <button onclick="app.openReviewModal('${req.request_id}', '${partner.user_id}', '${this.escapeHtml(partner.name)}')" class="px-4 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-gold"></i> Rate & Review Partner
+                  </button>
+                ` : `
+                  <span class="text-xs font-semibold text-emerald-700 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Review Submitted</span>
+                `}
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      updateExchangeStatus(requestId, newStatus) {
+        const req = this.db.exchange_requests.find(r => r.request_id === requestId);
+        if (!req) return;
+        req.status = newStatus;
+        this.saveDB();
+
+        const messages = {
+          accepted: 'Exchange accepted! Direct chat is now unlocked to coordinate handover.',
+          rejected: 'Exchange request rejected.',
+          cancelled: 'Outgoing exchange request cancelled.',
+          completed: 'Swap marked as Completed! You can now rate & review your exchange partner.'
+        };
+        this.toast(messages[newStatus] || 'Status updated.', newStatus === 'accepted' || newStatus === 'completed' ? 'success' : 'info');
+        this.render();
+      }
+
+      // =========================================================================
+      // 6. CUSTOMER: WISHLIST & PROFILE
+      // =========================================================================
+      renderWishlistPage() {
+        const user = this.getCurrentUser();
+        const savedIds = this.db.wishlist.filter(w => w.user_id === user.user_id).map(w => w.outfit_id);
+        const savedOutfits = this.db.outfits.filter(o => savedIds.includes(o.outfit_id));
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-up">
+            <div class="mb-8">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Saved Collection</span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-1">My Wishlist (${savedOutfits.length})</h1>
+              <p class="text-sm text-stone-600 mt-1">Outfits you’ve bookmarked for future festive or wedding swaps.</p>
+            </div>
+
+            ${savedOutfits.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-warmborder p-12 text-center">
+                <i data-lucide="heart" class="w-10 h-10 text-stone-400 mx-auto mb-3"></i>
+                <h3 class="font-display text-2xl font-bold text-charcoal">No saved outfits yet</h3>
+                <p class="text-sm text-stone-500 mt-1">Tap the heart icon on any outfit card while browsing to save it here.</p>
+                <button onclick="app.navigate('browse')" class="mt-4 px-5 py-2.5 rounded-xl bg-burgundy text-white text-xs font-semibold">Browse Outfits</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${savedOutfits.map(o => this.renderOutfitCard(o)).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      renderProfilePage() {
+        const user = this.getCurrentUser();
+        const myReviews = this.db.reviews.filter(r => r.reviewee_id === user.user_id);
+        const stats = this.getUserRatingStats(user.user_id);
+
+        return `
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-up">
+            <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-8 shadow-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-warmborder">
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-2xl heritage-gradient text-gold flex items-center justify-center font-display font-bold text-3xl">
+                    ${this.escapeHtml(user.name.charAt(0))}
+                  </div>
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-gold-tint text-gold-dark border border-gold/30">${this.escapeHtml(user.role)}</span>
+                    <h1 class="font-display text-3xl font-bold text-charcoal mt-1">${this.escapeHtml(user.name)}</h1>
+                    <p class="text-xs text-stone-500">Member since ${this.escapeHtml(user.joined)} • Rating: ★ ${stats.avg} (${stats.count} reviews)</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Edit Profile Form -->
+              <form onsubmit="app.handleSaveProfile(event)" class="mt-6 space-y-4">
+                <h2 class="font-display text-xl font-bold text-charcoal">Account Details & Swap Preferences</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Full Name</label>
+                    <input type="text" name="name" required value="${this.escapeHtml(user.name)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Email Address</label>
+                    <input type="email" name="email" required value="${this.escapeHtml(user.email)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Mobile Number</label>
+                    <input type="text" name="phone" required value="${this.escapeHtml(user.phone)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">City / Location</label>
+                    <input type="text" name="city" required value="${this.escapeHtml(user.city)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Outfit Exchange Preferences</label>
+                  <textarea name="preferences" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">${this.escapeHtml(user.preferences || '')}</textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Change Password (leave blank to keep current)</label>
+                    <input type="password" name="new_password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                  </div>
+                </div>
+                <div class="pt-2">
+                  <button type="submit" class="px-6 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-semibold shadow-sm">
+                    Save Account Changes
+                  </button>
+                </div>
+              </form>
+
+              <!-- Received Reviews -->
+              <div class="mt-8 pt-6 border-t border-warmborder">
+                <h2 class="font-display text-xl font-bold text-charcoal mb-3">Community Reviews Received (${myReviews.length})</h2>
+                ${myReviews.length === 0 ? `
+                  <p class="text-xs text-stone-500">No reviews received yet. Complete an exchange to earn community feedback!</p>
+                ` : `
+                  <div class="space-y-3">
+                    ${myReviews.map(r => {
+                      const reviewer = this.getUserById(r.reviewer_id);
+                      return `
+                        <div class="p-4 rounded-2xl bg-ivory border border-warmborder">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-charcoal">${this.escapeHtml(reviewer ? reviewer.name : 'Member')}</span>
+                            <span class="text-gold-dark font-bold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} • ${this.escapeHtml(r.date)}</span>
+                          </div>
+                          <p class="text-xs text-stone-600 mt-1.5">${this.escapeHtml(r.comment)}</p>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      handleSaveProfile(e) {
+        e.preventDefault();
+        const user = this.getCurrentUser();
+        if (!user) return;
+        const fd = new FormData(e.target);
+        user.name = fd.get('name').trim();
+        user.email = fd.get('email').trim();
+        user.phone = fd.get('phone').trim();
+        user.city = fd.get('city').trim();
+        user.preferences = fd.get('preferences').trim();
+        const newPass = fd.get('new_password').trim();
+        if (newPass) user.password = newPass;
+
+        this.saveDB();
+        this.toast('Profile and preferences updated successfully.', 'success');
+        this.render();
+      }
+
+      // =========================================================================
+      // 7. ADMIN SECTION (FULL MODERATION CONSOLE)
+      // =========================================================================
+      renderAdminGuard() {
+        return `
+          <div class="max-w-lg mx-auto px-4 py-16 text-center">
+            <div class="bg-white rounded-3xl border border-warmborder p-8 shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-gold-tint text-gold-dark flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-charcoal">Admin Authentication Required</h2>
+              <p class="text-xs text-stone-500 mt-1">Only authorized VastraSwap Administrators can access platform moderation.</p>
+              <button onclick="app.quickLogin('admin_1')" class="mt-5 px-5 py-2.5 rounded-xl bg-burgundy text-white text-xs font-semibold">
+                Sign In as Demo Admin
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      renderAdminDashboard() {
+        const totalUsers = this.db.users.filter(u => u.role === 'customer').length;
+        const approvedListings = this.db.outfits.filter(o => o.status === 'approved').length;
+        const pendingListings = this.db.outfits.filter(o => o.status === 'pending').length;
+        const activeExchanges = this.db.exchange_requests.filter(r => ['pending', 'accepted'].includes(r.status)).length;
+        const openReports = this.db.reports.filter(r => r.status === 'open').length;
+
+        const tabs = [
+          { id: 'overview', label: 'Overview', icon: 'layout-dashboard' },
+          { id: 'listings', label: `Listings (${this.db.outfits.length})`, icon: 'shirt', badge: pendingListings },
+          { id: 'users', label: `Users (${totalUsers})`, icon: 'users' },
+          { id: 'categories', label: `Categories (${this.db.categories.length})`, icon: 'layers' },
+          { id: 'exchanges', label: `Exchanges (${this.db.exchange_requests.length})`, icon: 'repeat' },
+          { id: 'reports', label: `Reports & Reviews`, icon: 'flag', badge: openReports }
+        ];
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-up">
+            <!-- Admin Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">System Administration</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-0.5">VastraSwap Moderation Console</h1>
+              </div>
+              <button onclick="app.openCategoryModal()" class="self-start px-4 py-2.5 rounded-xl bg-burgundy text-white text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="folder-plus" class="w-4 h-4 text-gold"></i> Add Clothing Category
+              </button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+              ${[
+                { label: 'Registered Users', val: totalUsers, icon: 'users', color: 'text-burgundy bg-burgundy-tint' },
+                { label: 'Approved Outfits', val: approvedListings, icon: 'check-circle', color: 'text-emerald-700 bg-emerald-50' },
+                { label: 'Pending Approvals', val: pendingListings, icon: 'clock', color: 'text-amber-700 bg-amber-50' },
+                { label: 'Active Exchanges', val: activeExchanges, icon: 'repeat', color: 'text-indigo-700 bg-indigo-50' },
+                { label: 'Open Reports', val: openReports, icon: 'alert-triangle', color: 'text-red-700 bg-red-50' }
+              ].map(kpi => `
+                <div class="bg-white rounded-2xl border border-warmborder p-4 shadow-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-medium text-stone-500">${kpi.label}</span>
+                    <span class="w-8 h-8 rounded-lg ${kpi.color} flex items-center justify-center">
+                      <i data-lucide="${kpi.icon}" class="w-4 h-4"></i>
+                    </span>
+                  </div>
+                  <p class="font-display text-3xl font-bold text-charcoal mt-2">${kpi.val}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Admin Section Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 border-b border-warmborder">
+              ${tabs.map(t => `
+                <button onclick="app.adminTab='${t.id}'; app.render();" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
+                  this.adminTab === t.id ? 'bg-charcoal text-gold shadow-xs' : 'bg-white text-stone-600 border border-warmborder hover:bg-ivory'
+                }">
+                  <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+                  <span>${t.label}</span>
+                  ${t.badge ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] bg-burgundy text-white">${t.badge}</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Tab Content -->
+            <div>
+              ${this.adminTab === 'overview' ? this.renderAdminOverview() : ''}
+              ${this.adminTab === 'listings' ? this.renderAdminListings() : ''}
+              ${this.adminTab === 'users' ? this.renderAdminUsers() : ''}
+              ${this.adminTab === 'categories' ? this.renderAdminCategories() : ''}
+              ${this.adminTab === 'exchanges' ? this.renderAdminExchanges() : ''}
+              ${this.adminTab === 'reports' ? this.renderAdminReports() : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      renderAdminOverview() {
+        const pendingOutfits = this.db.outfits.filter(o => o.status === 'pending');
+        const openReports = this.db.reports.filter(r => r.status === 'open');
+
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Pending Listing Approvals Queue -->
+            <div class="bg-white rounded-2xl border border-warmborder p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-charcoal">Listings Awaiting Approval (${pendingOutfits.length})</h3>
+                <button onclick="app.adminTab='listings'; app.render();" class="text-xs font-semibold text-burgundy hover:underline">Manage All</button>
+              </div>
+              ${pendingOutfits.length === 0 ? `
+                <p class="text-xs text-stone-500 py-6 text-center">All submitted outfits have been reviewed.</p>
+              ` : `
+                <div class="space-y-3">
+                  ${pendingOutfits.map(o => {
+                    const owner = this.getUserById(o.user_id);
+                    return `
+                      <div class="p-3.5 rounded-xl bg-ivory border border-warmborder flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                          <p class="font-bold text-sm text-charcoal truncate">${this.escapeHtml(o.title)}</p>
+                          <p class="text-xs text-stone-500">By ${this.escapeHtml(owner ? owner.name : 'User')} • ${this.escapeHtml(o.city)} • Size ${this.escapeHtml(o.size)}</p>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                          <button onclick="app.adminSetOutfitStatus('${o.outfit_id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Approve</button>
+                          <button onclick="app.adminSetOutfitStatus('${o.outfit_id}', 'blocked')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-semibold">Block</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- Open Moderation Reports -->
+            <div class="bg-white rounded-2xl border border-warmborder p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-charcoal">Open User/Listing Reports (${openReports.length})</h3>
+                <button onclick="app.adminTab='reports'; app.render();" class="text-xs font-semibold text-burgundy hover:underline">View All</button>
+              </div>
+              ${openReports.length === 0 ? `
+                <p class="text-xs text-stone-500 py-6 text-center">No unresolved safety or quality reports.</p>
+              ` : `
+                <div class="space-y-3">
+                  ${openReports.map(rep => `
+                    <div class="p-3.5 rounded-xl bg-red-50/60 border border-red-200">
+                      <div class="flex items-center justify-between text-xs font-bold text-red-900">
+                        <span>Target: ${this.escapeHtml(rep.target_type.toUpperCase())} (${this.escapeHtml(rep.target_id)})</span>
+                        <span>${this.escapeHtml(rep.created_at)}</span>
+                      </div>
+                      <p class="text-xs text-stone-700 mt-1">${this.escapeHtml(rep.reason)}</p>
+                      <div class="flex gap-2 mt-3">
+                        <button onclick="app.adminResolveReport('${rep.report_id}', 'block_target')" class="px-3 py-1 rounded-lg bg-red-700 text-white text-xs font-semibold">Block Target & Close</button>
+                        <button onclick="app.adminResolveReport('${rep.report_id}', 'dismiss')" class="px-3 py-1 rounded-lg bg-white border border-stone-300 text-xs font-semibold">Dismiss Report</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      renderAdminListings() {
+        return `
+          <div class="bg-white rounded-2xl border border-warmborder overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-ivory border-b border-warmborder text-stone-600 uppercase font-bold">
+                  <tr>
+                    <th class="py-3.5 px-4">Outfit</th>
+                    <th class="py-3.5 px-4">Owner</th>
+                    <th class="py-3.5 px-4">Category / Size</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Admin Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-warmborder">
+                  ${this.db.outfits.map(o => {
+                    const owner = this.getUserById(o.user_id);
+                    const cat = this.getCategoryById(o.category_id);
+                    return `
+                      <tr class="hover:bg-ivory/40">
+                        <td class="py-3.5 px-4">
+                          <div class="flex items-center gap-3">
+                            <img src="${this.escapeHtml(o.image)}" onerror="this.onerror=null;this.src='https://placehold.co/80x80/6B1D2F/FAF6F0?text=V';" class="w-10 h-10 rounded-lg object-cover bg-stone-200" />
+                            <div>
+                              <p class="font-bold text-charcoal">${this.escapeHtml(o.title)}</p>
+                              <p class="text-[11px] text-stone-500">${this.escapeHtml(o.city)} • ${this.escapeHtml(o.condition)}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3.5 px-4">${this.escapeHtml(owner ? owner.name : 'Unknown')}</td>
+                        <td class="py-3.5 px-4">${this.escapeHtml(cat ? cat.category_name : '-')} (${this.escapeHtml(o.size)})</td>
+                        <td class="py-3.5 px-4">
+                          <span class="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] ${
+                            o.status === 'approved' ? 'bg-emerald-100 text-emerald-800' :
+                            o.status === 'pending' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800'
+                          }">${this.escapeHtml(o.status)}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-right space-x-1.5">
+                          ${o.status !== 'approved' ? `<button onclick="app.adminSetOutfitStatus('${o.outfit_id}', 'approved')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold">Approve</button>` : ''}
+                          ${o.status !== 'blocked' ? `<button onclick="app.adminSetOutfitStatus('${o.outfit_id}', 'blocked')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-semibold">Block</button>` : ''}
+                          <button onclick="app.adminDeleteOutfit('${o.outfit_id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-semibold">Delete</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      adminSetOutfitStatus(outfitId, status) {
+        const o = this.getOutfitById(outfitId);
+        if (!o) return;
+        o.status = status;
+        this.saveDB();
+        this.toast(`Outfit "${o.title}" marked as ${status}.`, 'success');
+        this.render();
+      }
+
+      adminDeleteOutfit(outfitId) {
+        this.db.outfits = this.db.outfits.filter(o => o.outfit_id !== outfitId);
+        this.saveDB();
+        this.toast('Listing permanently removed.', 'info');
+        this.render();
+      }
+
+      renderAdminUsers() {
+        const customers = this.db.users.filter(u => u.role === 'customer');
+        return `
+          <div class="bg-white rounded-2xl border border-warmborder overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-ivory border-b border-warmborder text-stone-600 uppercase font-bold">
+                  <tr>
+                    <th class="py-3.5 px-4">Member</th>
+                    <th class="py-3.5 px-4">Contact</th>
+                    <th class="py-3.5 px-4">City</th>
+                    <th class="py-3.5 px-4">Listings</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Account Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-warmborder">
+                  ${customers.map(u => {
+                    const count = this.db.outfits.filter(o => o.user_id === u.user_id).length;
+                    return `
+                      <tr class="hover:bg-ivory/40">
+                        <td class="py-3.5 px-4 font-bold text-charcoal">${this.escapeHtml(u.name)}</td>
+                        <td class="py-3.5 px-4">${this.escapeHtml(u.email)}<br><span class="text-stone-400">${this.escapeHtml(u.phone)}</span></td>
+                        <td class="py-3.5 px-4">${this.escapeHtml(u.city)}</td>
+                        <td class="py-3.5 px-4">${count} outfits</td>
+                        <td class="py-3.5 px-4">
+                          <span class="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] ${u.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                            ${this.escapeHtml(u.status)}
+                          </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-right">
+                          <button onclick="app.adminToggleUserStatus('${u.user_id}')" class="px-3 py-1.5 rounded-lg font-semibold ${
+                            u.status === 'active' ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-emerald-700 text-white'
+                          }">
+                            ${u.status === 'active' ? 'Block Account' : 'Unblock Account'}
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      adminToggleUserStatus(userId) {
+        const u = this.getUserById(userId);
+        if (!u) return;
+        u.status = u.status === 'active' ? 'blocked' : 'active';
+        this.saveDB();
+        this.toast(`User ${u.name} is now ${u.status}.`, 'info');
+        this.render();
+      }
+
+      renderAdminCategories() {
+        return `
+          <div class="bg-white rounded-2xl border border-warmborder overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-ivory border-b border-warmborder text-stone-600 uppercase font-bold">
+                  <tr>
+                    <th class="py-3.5 px-4">Category Name</th>
+                    <th class="py-3.5 px-4">Description</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-warmborder">
+                  ${this.db.categories.map(c => `
+                    <tr class="hover:bg-ivory/40">
+                      <td class="py-3.5 px-4 font-bold text-charcoal">${this.escapeHtml(c.category_name)}</td>
+                      <td class="py-3.5 px-4 text-stone-600">${this.escapeHtml(c.description)}</td>
+                      <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] ${c.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                          ${this.escapeHtml(c.status)}
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right space-x-1.5">
+                        <button onclick="app.openCategoryModal('${c.category_id}')" class="px-2.5 py-1 rounded-lg border border-warmborder font-semibold">Edit</button>
+                        <button onclick="app.adminToggleCategory('${c.category_id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-semibold">
+                          ${c.status === 'active' ? 'Block' : 'Unblock'}
+                        </button>
+                        <button onclick="app.adminDeleteCategory('${c.category_id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-semibold">Delete</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      adminToggleCategory(catId) {
+        const c = this.getCategoryById(catId);
+        if (!c) return;
+        c.status = c.status === 'active' ? 'blocked' : 'active';
+        this.saveDB();
+        this.toast(`Category "${c.category_name}" is now ${c.status}.`, 'info');
+        this.render();
+      }
+
+      adminDeleteCategory(catId) {
+        this.db.categories = this.db.categories.filter(c => c.category_id !== catId);
+        this.saveDB();
+        this.toast('Category deleted.', 'info');
+        this.render();
+      }
+
+      renderAdminExchanges() {
+        return `
+          <div class="bg-white rounded-2xl border border-warmborder overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-ivory border-b border-warmborder text-stone-600 uppercase font-bold">
+                  <tr>
+                    <th class="py-3.5 px-4">Request ID</th>
+                    <th class="py-3.5 px-4">Sender → Receiver</th>
+                    <th class="py-3.5 px-4">Offered ↔ Requested</th>
+                    <th class="py-3.5 px-4">Date</th>
+                    <th class="py-3.5 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-warmborder">
+                  ${this.db.exchange_requests.map(r => {
+                    const s = this.getUserById(r.sender_id);
+                    const rec = this.getUserById(r.receiver_id);
+                    const o1 = this.getOutfitById(r.offered_outfit_id);
+                    const o2 = this.getOutfitById(r.requested_outfit_id);
+                    return `
+                      <tr>
+                        <td class="py-3.5 px-4 font-mono">${this.escapeHtml(r.request_id)}</td>
+                        <td class="py-3.5 px-4 font-semibold">${this.escapeHtml(s ? s.name : '-')} → ${this.escapeHtml(rec ? rec.name : '-')}</td>
+                        <td class="py-3.5 px-4">${this.escapeHtml(o1 ? o1.title : '-')} ↔ ${this.escapeHtml(o2 ? o2.title : '-')}</td>
+                        <td class="py-3.5 px-4">${this.escapeHtml(r.request_date)}</td>
+                        <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] bg-burgundy-tint text-burgundy">${this.escapeHtml(r.status)}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      renderAdminReports() {
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-warmborder p-5">
+              <h3 class="font-display text-xl font-bold text-charcoal mb-4">User & Listing Reports (${this.db.reports.length})</h3>
+              <div class="space-y-3">
+                ${this.db.reports.map(rep => {
+                  const reporter = this.getUserById(rep.reporter_id);
+                  return `
+                    <div class="p-4 rounded-xl border ${rep.status === 'open' ? 'bg-red-50/50 border-red-200' : 'bg-ivory border-warmborder'}">
+                      <div class="flex justify-between text-xs font-bold">
+                        <span>${this.escapeHtml(rep.target_type.toUpperCase())}: ${this.escapeHtml(rep.target_id)}</span>
+                        <span class="uppercase">${this.escapeHtml(rep.status)}</span>
+                      </div>
+                      <p class="text-xs text-stone-700 mt-1">${this.escapeHtml(rep.reason)}</p>
+                      <p class="text-[11px] text-stone-400 mt-1">Reported by ${this.escapeHtml(reporter ? reporter.name : 'Member')}</p>
+                      ${rep.status === 'open' ? `
+                        <div class="flex gap-2 mt-3">
+                          <button onclick="app.adminResolveReport('${rep.report_id}', 'block_target')" class="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-semibold">Block Target</button>
+                          <button onclick="app.adminResolveReport('${rep.report_id}', 'dismiss')" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-xs font-semibold">Dismiss</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-warmborder p-5">
+              <h3 class="font-display text-xl font-bold text-charcoal mb-4">Platform Exchange Reviews (${this.db.reviews.length})</h3>
+              <div class="space-y-3">
+                ${this.db.reviews.map(rev => {
+                  const r1 = this.getUserById(rev.reviewer_id);
+                  const r2 = this.getUserById(rev.reviewee_id);
+                  return `
+                    <div class="p-4 rounded-xl bg-ivory border border-warmborder">
+                      <div class="flex justify-between text-xs">
+                        <span class="font-bold">${this.escapeHtml(r1 ? r1.name : '')} → ${this.escapeHtml(r2 ? r2.name : '')}</span>
+                        <span class="text-gold-dark font-bold">${'★'.repeat(rev.rating)}</span>
+                      </div>
+                      <p class="text-xs text-stone-600 mt-1">${this.escapeHtml(rev.comment)}</p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      adminResolveReport(reportId, action) {
+        const rep = this.db.reports.find(r => r.report_id === reportId);
+        if (!rep) return;
+        if (action === 'block_target') {
+          if (rep.target_type === 'outfit') {
+            const o = this.getOutfitById(rep.target_id);
+            if (o) o.status = 'blocked';
+          } else if (rep.target_type === 'user') {
+            const u = this.getUserById(rep.target_id);
+            if (u) u.status = 'blocked';
+          }
+          rep.status = 'action_taken';
+          this.toast('Target blocked and report marked resolved.', 'success');
+        } else {
+          rep.status = 'dismissed';
+          this.toast('Report dismissed.', 'info');
+        }
+        this.saveDB();
+        this.render();
+      }
+
+      // =========================================================================
+      // 8. ABOUT US & CONTACT US PAGES (GUEST & PUBLIC)
+      // =========================================================================
+      renderAboutPage() {
+        return `
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
+            <div class="bg-white rounded-3xl border border-warmborder p-8 sm:p-10 shadow-xs space-y-6">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Project Vision & Architecture</span>
+              <h1 class="font-display text-4xl font-bold text-charcoal">Reimagining Traditional Wardrobe Sustainability</h1>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Indian festive and bridal garments represent extraordinary artisanal heritage—from handwoven Banarasi silks and Kanjeevarams to Zardozi lehengas and royal sherwanis. Yet because of social repetition norms and high retail prices, most outfits are worn only once or twice.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-5 rounded-2xl bg-ivory border border-warmborder">
+                  <h3 class="font-display text-xl font-bold text-burgundy">3-Tier Role Architecture</h3>
+                  <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                    Structured access control for <strong>Guest Visitors</strong> (discovery), <strong>Registered Customers</strong> (listing, wishlisting, swapping, chat & reviews), and <strong>Administrators</strong> (category, user, listing & report moderation).
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-ivory border border-warmborder">
+                  <h3 class="font-display text-xl font-bold text-burgundy">Trust & Quality Safeguards</h3>
+                  <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                    Addresses size mismatch, garment condition, and trust concerns through mandatory condition ratings, Admin approval queues, peer ratings, and violation reporting.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      renderContactPage() {
+        return `
+          <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
+            <div class="bg-white rounded-3xl border border-warmborder p-8 shadow-xs">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Support & Inquiries</span>
+              <h1 class="font-display text-3xl font-bold text-charcoal mt-1">Contact VastraSwap Team</h1>
+              <p class="text-xs text-stone-500 mt-1 mb-6">Have questions about outfit verification, logistics, or sustainable wardrobe partnerships? Send us a message.</p>
+
+              <form onsubmit="event.preventDefault(); app.toast('Thank you! Your inquiry has been received by our support team.', 'success'); e.target.reset();" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Your Name</label>
+                  <input type="text" required placeholder="e.g., Priya Verma" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Email Address</label>
+                  <input type="email" required placeholder="priya@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Message / Query</label>
+                  <textarea rows="4" required placeholder="How can we assist you?" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-semibold shadow">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 9. MODALS & DIRECT EXCHANGE CHAT DRAWER
+      // =========================================================================
+      openModal(html) {
+        const root = document.getElementById('modal-root');
+        root.innerHTML = html;
+        root.classList.remove('hidden');
+        root.classList.add('flex');
+        lucide.createIcons();
+      }
+
+      closeModal() {
+        const root = document.getElementById('modal-root');
+        root.classList.add('hidden');
+        root.classList.remove('flex');
+        root.innerHTML = '';
+      }
+
+      openAuthModal(mode = 'login', bannerMsg = '') {
+        this.openModal(`
+          <div class="bg-white rounded-3xl border border-warmborder max-w-md w-full p-6 sm:p-8 shadow-2xl animate-fade-up relative">
+            <button onclick="app.closeModal()" class="absolute top-5 right-5 p-1.5 rounded-full text-stone-400 hover:bg-ivory">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg heritage-gradient text-gold flex items-center justify-center font-display font-bold">V</div>
+              <span class="font-display text-2xl font-bold text-burgundy">Vastra<span class="text-gold">Swap</span></span>
+            </div>
+
+            ${bannerMsg ? `<div class="mb-4 p-3 rounded-xl bg-gold-tint border border-gold/40 text-xs text-charcoal font-medium">${this.escapeHtml(bannerMsg)}</div>` : ''}
+
+            <div class="flex gap-2 p-1 bg-ivory rounded-xl border border-warmborder mb-5 text-xs font-bold">
+              <button onclick="app.openAuthModal('login')" class="flex-1 py-2 rounded-lg transition ${mode === 'login' ? 'bg-burgundy text-white' : 'text-stone-600'}">Sign In</button>
+              <button onclick="app.openAuthModal('register')" class="flex-1 py-2 rounded-lg transition ${mode === 'register' ? 'bg-burgundy text-white' : 'text-stone-600'}">Create Account</button>
+            </div>
+
+            ${mode === 'login' ? `
+              <form onsubmit="app.handleLoginSubmit(event)" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Email or Mobile</label>
+                  <input type="text" name="identifier" required value="ananya@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <label class="text-xs font-semibold text-stone-600">Password</label>
+                    <button type="button" onclick="app.toast('Password reset link sent to your registered email!', 'info')" class="text-[11px] text-burgundy hover:underline">Forgot Password?</button>
+                  </div>
+                  <input type="password" name="password" required value="user123" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-bold shadow">
+                  Sign In to VastraSwap
+                </button>
+              </form>
+
+              <div class="mt-5 pt-4 border-t border-warmborder">
+                <p class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-2">Instant Prototype Demo Logins:</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="app.quickLogin('user_1')" class="p-2 rounded-xl border border-warmborder hover:bg-ivory text-left text-xs">
+                    <span class="font-bold text-burgundy block">Ananya (Customer)</span>
+                    <span class="text-[10px] text-stone-500">Delhi • 2 Outfits</span>
+                  </button>
+                  <button onclick="app.quickLogin('admin_1')" class="p-2 rounded-xl border border-gold/40 bg-gold-tint/50 hover:bg-gold-tint text-left text-xs">
+                    <span class="font-bold text-charcoal block">Admin Console</span>
+                    <span class="text-[10px] text-stone-600">Full Moderation</span>
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <form onsubmit="app.handleRegisterSubmit(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Full Name</label>
+                  <input type="text" name="name" required placeholder="e.g., Riya Kapoor" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Email</label>
+                    <input type="email" name="email" required placeholder="riya@example.com" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">City</label>
+                    <input type="text" name="city" required placeholder="Delhi" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Mobile Number</label>
+                  <input type="text" name="phone" required placeholder="+91 98111 22334" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Password</label>
+                  <input type="password" name="password" required placeholder="Create password" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-bold shadow mt-1">
+                  Register & Start Swapping
+                </button>
+              </form>
+            `}
+          </div>
+        `);
+      }
+
+      handleLoginSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const idf = fd.get('identifier').trim().toLowerCase();
+        const pass = fd.get('password');
+
+        const user = this.db.users.find(u =>
+          (u.email.toLowerCase() === idf || u.phone.toLowerCase() === idf) && u.password === pass
+        );
+        if (!user) {
+          this.toast('Invalid credentials. Use demo logins or check email/password.', 'error');
+          return;
+        }
+        this.quickLogin(user.user_id);
+      }
+
+      handleRegisterSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const email = fd.get('email').trim();
+        if (this.db.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+          this.toast('An account with this email already exists.', 'error');
+          return;
+        }
+        const newUser = {
+          user_id: 'user_' + Date.now(),
+          name: fd.get('name').trim(),
+          email,
+          phone: fd.get('phone').trim(),
+          password: fd.get('password'),
+          city: fd.get('city').trim(),
+          role: 'customer',
+          status: 'active',
+          preferences: 'Open to traditional festive swaps',
+          joined: new Date().toISOString().slice(0, 10)
+        };
+        this.db.users.push(newUser);
+        this.db.currentUserId = newUser.user_id;
+        this.saveDB();
+        this.closeModal();
+        this.toast(`Welcome to VastraSwap, ${newUser.name}!`, 'success');
+        this.navigate('my-listings');
+      }
+
+      // Upload / Edit Outfit Modal
+      openOutfitFormModal(editOutfitId = null) {
+        const user = this.getCurrentUser();
+        if (!user || user.role !== 'customer') return;
+        const existing = editOutfitId ? this.getOutfitById(editOutfitId) : null;
+        const activeCats = this.db.categories.filter(c => c.status === 'active');
+
+        this.openModal(`
+          <div class="bg-white rounded-3xl border border-warmborder max-w-xl w-full p-6 sm:p-8 shadow-2xl animate-fade-up relative my-8">
+            <button onclick="app.closeModal()" class="absolute top-5 right-5 p-1.5 rounded-full text-stone-400 hover:bg-ivory">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-charcoal">${existing ? 'Edit Outfit Listing' : 'Upload Traditional Outfit'}</h2>
+            <p class="text-xs text-stone-500 mt-1">Provide accurate size and condition details to attract reliable exchange offers.</p>
+
+            <form onsubmit="app.handleSaveOutfit(event, '${editOutfitId || ''}')" class="mt-5 space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Outfit Title</label>
+                <input type="text" name="title" required value="${this.escapeHtml(existing ? existing.title : '')}" placeholder="e.g., Handloom Kanjeevaram Silk Saree" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Category</label>
+                  <select name="category_id" class="w-full px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">
+                    ${activeCats.map(c => `<option value="${c.category_id}" ${existing && existing.category_id === c.category_id ? 'selected' : ''}>${this.escapeHtml(c.category_name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Size</label>
+                  <select name="size" class="w-full px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">
+                    ${['XS', 'S', 'M', 'L', 'XL', 'Free Size'].map(s => `<option value="${s}" ${existing && existing.size === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Occasion</label>
+                  <select name="occasion" class="w-full px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">
+                    ${['Wedding', 'Festive', 'Sangeet'].map(occ => `<option value="${occ}" ${existing && existing.occasion === occ ? 'selected' : ''}>${occ}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Garment Condition</label>
+                  <select name="condition" class="w-full px-3 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">
+                    ${['Worn Once (Dry Cleaned)', 'Like New (9.5/10)', 'Excellent (Worn Twice)', 'Mint Condition'].map(cond => `<option value="${cond}" ${existing && existing.condition === cond ? 'selected' : ''}>${cond}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">City / Location</label>
+                  <input type="text" name="city" required value="${this.escapeHtml(existing ? existing.city : user.city)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Expected Exchange Preference</label>
+                <input type="text" name="expected_exchange" required value="${this.escapeHtml(existing ? existing.expected_exchange : '')}" placeholder="e.g., Bridal Lehenga or Silk Saree (Size M)" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Select Outfit Photo Preset (or paste URL below)</label>
+                <select name="preset_image" onchange="this.form.image.value=this.value" class="w-full px-3 py-2 rounded-xl border border-warmborder bg-ivory/50 text-xs mb-2">
+                  ${OUTFIT_ART_PRESETS.map(p => `<option value="${p.url}" ${existing && existing.image === p.url ? 'selected' : ''}>Preset: ${p.label}</option>`).join('')}
+                </select>
+                <input type="url" name="image" required value="${this.escapeHtml(existing ? existing.image : OUTFIT_ART_PRESETS[0].url)}" class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/50 text-xs" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Embroidery, Fabric & Fit Description</label>
+                <textarea name="description" rows="3" required placeholder="Describe fabric, work, blouse/dupatta inclusions..." class="w-full px-3.5 py-2 rounded-xl border border-warmborder bg-ivory/50 text-sm">${this.escapeHtml(existing ? existing.description : '')}</textarea>
+              </div>
+
+              <div class="pt-2 flex justify-end gap-2">
+                <button type="button" onclick="app.closeModal()" class="px-4 py-2.5 rounded-xl border border-warmborder text-xs font-semibold">Cancel</button>
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-bold shadow">
+                  ${existing ? 'Save Changes' : 'Submit Outfit Listing'}
+                </button>
+              </div>
+            </form>
+          </div>
+        `);
+      }
+
+      handleSaveOutfit(e, editId) {
+        e.preventDefault();
+        const user = this.getCurrentUser();
+        if (!user) return;
+        const fd = new FormData(e.target);
+
+        if (editId) {
+          const o = this.getOutfitById(editId);
+          if (o && o.user_id === user.user_id) {
+            o.title = fd.get('title').trim();
+            o.category_id = fd.get('category_id');
+            o.size = fd.get('size');
+            o.occasion = fd.get('occasion');
+            o.condition = fd.get('condition');
+            o.city = fd.get('city').trim();
+            o.expected_exchange = fd.get('expected_exchange').trim();
+            o.image = fd.get('image').trim();
+            o.description = fd.get('description').trim();
+          }
+          this.toast('Outfit listing updated!', 'success');
+        } else {
+          this.db.outfits.unshift({
+            outfit_id: 'out_' + Date.now(),
+            user_id: user.user_id,
+            category_id: fd.get('category_id'),
+            title: fd.get('title').trim(),
+            size: fd.get('size'),
+            condition: fd.get('condition'),
+            occasion: fd.get('occasion'),
+            city: fd.get('city').trim(),
+            expected_exchange: fd.get('expected_exchange').trim(),
+            description: fd.get('description').trim(),
+            image: fd.get('image').trim(),
+            fallbackBg: '#6B1D2F',
+            status: 'pending', // Goes through Admin approval workflow per proposal
+            created_at: new Date().toISOString().slice(0, 10)
+          });
+          this.toast('Outfit uploaded! It is now Pending Admin Approval (switch to Admin to approve).', 'success');
+        }
+
+        this.saveDB();
+        this.closeModal();
+        this.navigate('my-listings');
+      }
+
+      // Send Exchange Request Modal
+      openSendExchangeModal(targetOutfitId) {
+        const user = this.getCurrentUser();
+        if (!user || user.role !== 'customer') return;
+        const targetOutfit = this.getOutfitById(targetOutfitId);
+        const myOutfits = this.db.outfits.filter(o => o.user_id === user.user_id);
+
+        if (myOutfits.length === 0) {
+          this.openModal(`
+            <div class="bg-white rounded-3xl border border-warmborder max-w-md w-full p-6 text-center shadow-2xl animate-fade-up">
+              <div class="w-12 h-12 rounded-2xl bg-burgundy-tint text-burgundy flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="shirt" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-charcoal">Upload an Outfit First</h3>
+              <p class="text-xs text-stone-600 mt-1.5">To propose a peer-to-peer swap for <strong>${this.escapeHtml(targetOutfit.title)}</strong>, you need at least one outfit in your wardrobe to offer in return.</p>
+              <div class="mt-5 flex justify-center gap-2">
+                <button onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-warmborder text-xs font-semibold">Close</button>
+                <button onclick="app.openOutfitFormModal()" class="px-4 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold">Upload Outfit Now</button>
+              </div>
+            </div>
+          `);
+          return;
+        }
+
+        this.openModal(`
+          <div class="bg-white rounded-3xl border border-warmborder max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-fade-up relative">
+            <button onclick="app.closeModal()" class="absolute top-5 right-5 p-1.5 rounded-full text-stone-400 hover:bg-ivory">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Peer-to-Peer Swap Proposal</span>
+            <h2 class="font-display text-2xl font-bold text-charcoal mt-1">Propose Outfit Exchange</h2>
+
+            <div class="mt-4 p-3.5 rounded-2xl bg-ivory border border-warmborder flex items-center gap-3">
+              <img src="${this.escapeHtml(targetOutfit.image)}" onerror="this.onerror=null;this.src='https://placehold.co/80x80/6B1D2F/FAF6F0?text=V';" class="w-12 h-12 rounded-lg object-cover" />
+              <div>
+                <p class="text-[11px] text-stone-500">Requesting:</p>
+                <p class="font-bold text-sm text-charcoal">${this.escapeHtml(targetOutfit.title)}</p>
+                <p class="text-[11px] text-gold-dark">Owner seeks: ${this.escapeHtml(targetOutfit.expected_exchange)}</p>
+              </div>
+            </div>
+
+            <form onsubmit="app.handleSubmitExchange(event, '${targetOutfit.outfit_id}')" class="mt-4 space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Select Your Outfit to Offer in Exchange</label>
+                <select name="offered_outfit_id" required class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">
+                  ${myOutfits.map(o => `
+                    <option value="${o.outfit_id}">${this.escapeHtml(o.title)} (Size ${this.escapeHtml(o.size)} • ${this.escapeHtml(o.status)})</option>
+                  `).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Personal Note to Owner</label>
+                <textarea name="note" rows="3" required placeholder="Share occasion date, fit notes, or dry-clean status..." class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">Hi! I’d love to exchange my outfit for your ${this.escapeHtml(targetOutfit.title)}. Both garments are freshly dry-cleaned and in great condition.</textarea>
+              </div>
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="app.closeModal()" class="px-4 py-2.5 rounded-xl border border-warmborder text-xs font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-bold shadow">
+                  Send Exchange Request
+                </button>
+              </div>
+            </form>
+          </div>
+        `);
+      }
+
+      handleSubmitExchange(e, targetOutfitId) {
+        e.preventDefault();
+        const user = this.getCurrentUser();
+        const targetOutfit = this.getOutfitById(targetOutfitId);
+        if (!user || !targetOutfit) return;
+
+        const fd = new FormData(e.target);
+        this.db.exchange_requests.unshift({
+          request_id: 'req_' + Date.now(),
+          sender_id: user.user_id,
+          receiver_id: targetOutfit.user_id,
+          offered_outfit_id: fd.get('offered_outfit_id'),
+          requested_outfit_id: targetOutfit.outfit_id,
+          note: fd.get('note').trim(),
+          status: 'pending',
+          request_date: new Date().toISOString().slice(0, 10),
+          messages: []
+        });
+
+        this.saveDB();
+        this.closeModal();
+        this.toast('Exchange request sent! Track status in Outgoing Requests.', 'success');
+        this.customerRequestTab = 'outgoing';
+        this.navigate('exchanges');
+      }
+
+      // Admin Category Modal
+      openCategoryModal(catId = null) {
+        const existing = catId ? this.getCategoryById(catId) : null;
+        this.openModal(`
+          <div class="bg-white rounded-3xl border border-warmborder max-w-md w-full p-6 shadow-2xl animate-fade-up relative">
+            <button onclick="app.closeModal()" class="absolute top-5 right-5 p-1.5 rounded-full text-stone-400 hover:bg-ivory">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h2 class="font-display text-2xl font-bold text-charcoal">${existing ? 'Edit Category' : 'Add Clothing Category'}</h2>
+            <form onsubmit="app.handleSaveCategory(event, '${catId || ''}')" class="mt-4 space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Category Name</label>
+                <input type="text" name="category_name" required value="${this.escapeHtml(existing ? existing.category_name : '')}" placeholder="e.g., Sharara & Gharara" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Description</label>
+                <textarea name="description" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">${this.escapeHtml(existing ? existing.description : '')}</textarea>
+              </div>
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-warmborder text-xs font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-burgundy text-white text-xs font-bold">Save Category</button>
+              </div>
+            </form>
+          </div>
+        `);
+      }
+
+      handleSaveCategory(e, catId) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (catId) {
+          const c = this.getCategoryById(catId);
+          if (c) {
+            c.category_name = fd.get('category_name').trim();
+            c.description = fd.get('description').trim();
+          }
+          this.toast('Category updated.', 'success');
+        } else {
+          this.db.categories.push({
+            category_id: 'cat_' + Date.now(),
+            category_name: fd.get('category_name').trim(),
+            description: fd.get('description').trim(),
+            status: 'active'
+          });
+          this.toast('New clothing category added!', 'success');
+        }
+        this.saveDB();
+        this.closeModal();
+        this.render();
+      }
+
+      // Report Modal
+      openReportModal(targetType, targetId, targetLabel) {
+        this.openModal(`
+          <div class="bg-white rounded-3xl border border-warmborder max-w-md w-full p-6 shadow-2xl animate-fade-up relative">
+            <button onclick="app.closeModal()" class="absolute top-5 right-5 p-1.5 rounded-full text-stone-400 hover:bg-ivory">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h2 class="font-display text-2xl font-bold text-charcoal">Report ${targetType === 'outfit' ? 'Listing' : 'User'}</h2>
+            <p class="text-xs text-stone-500 mt-1">Flagging <strong>${this.escapeHtml(targetLabel)}</strong> for Admin moderation review.</p>
+            <form onsubmit="app.handleSubmitReport(event, '${targetType}', '${targetId}')" class="mt-4 space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Reason for Report</label>
+                <textarea name="reason" rows="3" required placeholder="Describe misleading condition, fake photos, or policy concern..." class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm"></textarea>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-warmborder text-xs font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-red-700 text-white text-xs font-bold">Submit Report</button>
+              </div>
+            </form>
+          </div>
+        `);
+      }
+
+      handleSubmitReport(e, targetType, targetId) {
+        e.preventDefault();
+        const user = this.getCurrentUser();
+        if (!user) return;
+        const fd = new FormData(e.target);
+        this.db.reports.unshift({
+          report_id: 'rep_' + Date.now(),
+          reporter_id: user.user_id,
+          target_type: targetType,
+          target_id: targetId,
+          reason: fd.get('reason').trim(),
+          status: 'open',
+          created_at: new Date().toISOString().slice(0, 10)
+        });
+        this.saveDB();
+        this.closeModal();
+        this.toast('Report submitted to Admin Moderation Console.', 'info');
+      }
+
+      // Rating & Review Modal
+      openReviewModal(requestId, revieweeId, revieweeName) {
+        this.openModal(`
+          <div class="bg-white rounded-3xl border border-warmborder max-w-md w-full p-6 shadow-2xl animate-fade-up relative">
+            <button onclick="app.closeModal()" class="absolute top-5 right-5 p-1.5 rounded-full text-stone-400 hover:bg-ivory">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h2 class="font-display text-2xl font-bold text-charcoal">Rate Exchange Experience</h2>
+            <p class="text-xs text-stone-500 mt-1">Share feedback for <strong>${this.escapeHtml(revieweeName)}</strong></p>
+            <form onsubmit="app.handleSubmitReview(event, '${requestId}', '${revieweeId}')" class="mt-4 space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Rating (1 to 5 Stars)</label>
+                <select name="rating" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm">
+                  <option value="5">★★★★★ (5/5 — Exceptional Garment & Smooth Swap)</option>
+                  <option value="4">★★★★☆ (4/5 — Great Experience)</option>
+                  <option value="3">★★★☆☆ (3/5 — Satisfactory)</option>
+                  <option value="2">★★☆☆☆ (2/5 — Fit/Condition Mismatch)</option>
+                  <option value="1">★☆☆☆☆ (1/5 — Poor Experience)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Review Comment</label>
+                <textarea name="comment" rows="3" required placeholder="How was the outfit quality, cleanliness, and communication?" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/50 text-sm"></textarea>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-warmborder text-xs font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-burgundy text-white text-xs font-bold">Submit Review</button>
+              </div>
+            </form>
+          </div>
+        `);
+      }
+
+      handleSubmitReview(e, requestId, revieweeId) {
+        e.preventDefault();
+        const user = this.getCurrentUser();
+        if (!user) return;
+        const fd = new FormData(e.target);
+        this.db.reviews.unshift({
+          review_id: 'rev_' + Date.now(),
+          request_id: requestId,
+          reviewer_id: user.user_id,
+          reviewee_id: revieweeId,
+          rating: Number(fd.get('rating')),
+          comment: fd.get('comment').trim(),
+          date: new Date().toISOString().slice(0, 10)
+        });
+        this.saveDB();
+        this.closeModal();
+        this.toast('Thank you! Your review has been published.', 'success');
+        this.render();
+      }
+
+      // Built-in Direct Chat Drawer for Accepted Exchanges
+      openChat(requestId) {
+        this.activeChatRequestId = requestId;
+        this.renderChatDrawer();
+        const drawer = document.getElementById('chat-drawer');
+        drawer.classList.remove('translate-x-full');
+      }
+
+      closeChat() {
+        this.activeChatRequestId = null;
+        const drawer = document.getElementById('chat-drawer');
+        drawer.classList.add('translate-x-full');
+      }
+
+      renderChatDrawer() {
+        const drawer = document.getElementById('chat-drawer');
+        const user = this.getCurrentUser();
+        const req = this.db.exchange_requests.find(r => r.request_id === this.activeChatRequestId);
+        if (!user || !req) return;
+
+        const partnerId = req.sender_id === user.user_id ? req.receiver_id : req.sender_id;
+        const partner = this.getUserById(partnerId);
+        const messages = req.messages || [];
+
+        drawer.innerHTML = `
+          <div class="p-4 heritage-gradient text-white flex items-center justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-gold font-bold">Verified Swap Coordination</p>
+              <h3 class="font-display text-xl font-bold">${this.escapeHtml(partner ? partner.name : 'Swap Partner')}</h3>
+              <p class="text-[11px] text-stone-300">${this.escapeHtml(partner ? partner.city + ' • ' + partner.phone : '')}</p>
+            </div>
+            <button onclick="app.closeChat()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="flex-1 p-4 overflow-y-auto space-y-3 bg-ivory">
+            <div class="p-3 rounded-xl bg-gold-tint border border-gold/30 text-[11px] text-charcoal">
+              <strong>Safety Tip:</strong> Confirm dry-clean tags, exact measurements, and local handover or insured courier tracking before dispatching garments.
+            </div>
+            ${messages.map(m => {
+              const isMe = m.sender_id === user.user_id;
+              return `
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                  <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs ${
+                    isMe ? 'bg-burgundy text-white rounded-br-xs' : 'bg-white border border-warmborder text-charcoal rounded-bl-xs'
+                  }">
+                    ${this.escapeHtml(m.text)}
+                  </div>
+                  <span class="text-[10px] text-stone-400 mt-1">${this.escapeHtml(m.time)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <form onsubmit="app.handleSendChatMessage(event)" class="p-3.5 bg-white border-t border-warmborder flex gap-2">
+            <input type="text" name="text" required placeholder="Type message to coordinate swap..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-warmborder bg-ivory/60 text-xs focus:outline-none focus:border-burgundy" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-burgundy text-white text-xs font-bold flex items-center gap-1">
+              <i data-lucide="send" class="w-3.5 h-3.5 text-gold"></i>
+            </button>
+          </form>
+        `;
+        lucide.createIcons();
+      }
+
+      handleSendChatMessage(e) {
+        e.preventDefault();
+        const user = this.getCurrentUser();
+        const req = this.db.exchange_requests.find(r => r.request_id === this.activeChatRequestId);
+        if (!user || !req) return;
+        const fd = new FormData(e.target);
+        const text = fd.get('text').trim();
+        if (!text) return;
+
+        if (!req.messages) req.messages = [];
+        req.messages.push({
+          sender_id: user.user_id,
+          text,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        this.saveDB();
+        this.renderChatDrawer();
+        this.render();
+      }
+    }
+
+    // Initialize Application
+    window.app = new VastraSwapApp();
+  </script>
+</body>
+</html>      
